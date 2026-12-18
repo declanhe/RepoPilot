@@ -1,0 +1,127 @@
+{
+  "requests": {
+    "name": "requests",
+    "description": "15 道人工标注问题：9 道中文 + 6 道英文，覆盖 sessions / adapters / models / auth / utils / cookies / hooks 等模块。",
+    "questions": [
+      {
+        "id": "zh-01",
+        "lang": "zh",
+        "question": "Session 是如何把 Request 对象组装成 PreparedRequest 的？",
+        "gold": "Session.prepare_request",
+        "gold_file": "src/requests/sessions.py"
+      },
+      {
+        "id": "zh-02",
+        "lang": "zh",
+        "question": "重定向响应的处理逻辑在哪个方法里？",
+        "gold": "SessionRedirectMixin.resolve_redirects",
+        "gold_file": "src/requests/sessions.py"
+      },
+      {
+        "id": "zh-03",
+        "lang": "zh",
+        "question": "流式下载大文件时，按块迭代读取响应内容靠哪个方法？",
+        "gold": "Response.iter_content",
+        "gold_file": "src/requests/models.py"
+      },
+      {
+        "id": "zh-04",
+        "lang": "zh",
+        "question": "HTTP 基本认证的 Authorization 请求头是怎么生成的？",
+        "gold": "_basic_auth_str",
+        "gold_file": "src/requests/auth.py"
+      },
+      {
+        "id": "zh-05",
+        "lang": "zh",
+        "question": "解析响应 JSON 的方法在哪里实现？",
+        "gold": "Response.json",
+        "gold_file": "src/requests/models.py"
+      },
+      {
+        "id": "zh-06",
+        "lang": "zh",
+        "question": "如何把带有非法字符的 URL 重新编码？",
+        "gold": "requote_uri",
+        "gold_file": "src/requests/utils.py"
+      },
+      {
+        "id": "zh-07",
+        "lang": "zh",
+        "question": "代理设置是从哪些环境变量读取的？",
+        "gold": "get_environ_proxies",
+        "gold_file": "src/requests/utils.py"
+      },
+      {
+        "id": "zh-08",
+        "lang": "zh",
+        "question": "HTTPAdapter 是在哪里初始化连接池的？",
+        "gold": "HTTPAdapter.init_poolmanager",
+        "gold_file": "src/requests/adapters.py"
+      },
+      {
+        "id": "zh-09",
+        "lang": "zh",
+        "question": "重定向到不同主机后，之前的认证信息是在哪里被重新处理的？",
+        "gold": "SessionRedirectMixin.rebuild_auth",
+        "gold_file": "src/requests/sessions.py"
+      },
+      {
+        "id": "zh-10",
+        "lang": "zh",
+        "question": "发送请求前，Session 如何把环境变量里的代理等设置合并进来？",
+        "gold": "Session.merge_environment_settings",
+        "gold_file": "src/requests/sessions.py"
+      },
+      {
+        "id": "en-01",
+        "lang": "en",
+        "question": "Where is the retry configuration passed to the connection pool when an HTTPAdapter sends a request?",
+        "gold": "HTTPAdapter.send",
+        "gold_file": "src/requests/adapters.py"
+      },
+      {
+        "id": "en-02",
+        "lang": "en",
+        "question": "Where is the default headers dictionary for a new request built?",
+        "gold": "default_headers",
+        "gold_file": "src/requests/utils.py"
+      },
+      {
+        "id": "en-03",
+        "lang": "en",
+        "question": "How are cookies extracted from a response into the cookie jar?",
+        "gold": "extract_cookies_to_jar",
+        "gold_file": "src/requests/cookies.py"
+      },
+      {
+        "id": "en-04",
+        "lang": "en",
+        "question": "Where is a custom HTTPAdapter mounted for a URL prefix?",
+        "gold": "Session.mount",
+        "gold_file": "src/requests/sessions.py"
+      },
+      {
+        "id": "en-05",
+        "lang": "en",
+        "question": "Where are request hooks dispatched after a response is received?",
+        "gold": "dispatch_hook",
+        "gold_file": "src/requests/hooks.py"
+      },
+      {
+        "id": "en-06",
+        "lang": "en",
+        "question": "Which method raises an HTTPError when the response status code indicates a failure?",
+        "gold": "Response.raise_for_status",
+        "gold_file": "src/requests/models.py"
+      },
+      {
+        "id": "en-07",
+        "lang": "en",
+        "question": "How does the library determine the default encoding from response headers?",
+        "gold": "get_encoding_from_headers",
+        "gold_file": "src/requests/utils.py"
+      }
+    ]
+  }
+}

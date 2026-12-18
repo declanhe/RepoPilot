@@ -1,0 +1,5457 @@
+{
+  "project": "requests",
+  "project_name": "requests",
+  "n_questions": 17,
+  "embed_model": "models/multilingual-e5-small",
+  "stats": {
+    "files_py": 36,
+    "files_doc": 15,
+    "parse_errors": 0,
+    "symbols": 817,
+    "functions": 175,
+    "methods": 510,
+    "classes": 96,
+    "modules": 36,
+    "chunks": 974,
+    "code_chunks": 817,
+    "doc_chunks": 157,
+    "call_edges": 997,
+    "module_edges": 107,
+    "entry_points": 10,
+    "module_cycles": 1,
+    "skipped_large": []
+  },
+  "top_k": 5,
+  "time": "2026-12-19 00:10:31",
+  "modes": {
+    "bm25": {
+      "mode": "bm25",
+      "metrics": {
+        "hit@1": 0.0588,
+        "hit@3": 0.2353,
+        "hit@5": 0.3529,
+        "mrr": 0.1441,
+        "file_hit@5": 0.6471,
+        "counts": {
+          "hit@1": 1,
+          "hit@3": 4,
+          "hit@5": 6,
+          "mrr": 2.45,
+          "file_hit@5": 11
+        }
+      },
+      "by_lang": {
+        "zh": {
+          "n": 10,
+          "hit@1": 0.0,
+          "hit@3": 0.2,
+          "hit@5": 0.2,
+          "mrr": 0.0667
+        },
+        "en": {
+          "n": 7,
+          "hit@1": 0.1429,
+          "hit@3": 0.2857,
+          "hit@5": 0.5714,
+          "mrr": 0.2548
+        }
+      },
+      "rows": [
+        {
+          "id": "zh-01",
+          "lang": "zh",
+          "question": "Session 是如何把 Request 对象组装成 PreparedRequest 的？",
+          "gold": "Session.prepare_request",
+          "rank": 3,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 12.40694,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin.send",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 11.822522,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Session.prepare_request",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 11.310886,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Prepared Requests",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 10.894571,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "PreparedRequest.__repr__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 10.698765,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-02",
+          "lang": "zh",
+          "question": "重定向响应的处理逻辑在哪个方法里？",
+          "gold": "SessionRedirectMixin.resolve_redirects",
+          "rank": null,
+          "file_rank": null,
+          "top": [
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 4.084721,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "AuthBase",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 3.933792,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "RequestException",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 3.862434,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "MockResponse",
+              "kind": "class",
+              "path": "src/requests/cookies.py",
+              "score": 3.694875,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 3.663093,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-03",
+          "lang": "zh",
+          "question": "流式下载大文件时，按块迭代读取响应内容靠哪个方法？",
+          "gold": "Response.iter_content",
+          "rank": null,
+          "file_rank": null,
+          "top": [
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 4.084721,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "AuthBase",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 3.933792,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "RequestException",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 3.862434,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "MockResponse",
+              "kind": "class",
+              "path": "src/requests/cookies.py",
+              "score": 3.694875,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 3.663093,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-04",
+          "lang": "zh",
+          "question": "HTTP 基本认证的 Authorization 请求头是怎么生成的？",
+          "gold": "_basic_auth_str",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPBasicAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 6.855465,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 6.793846,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin.rebuild_proxies",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 6.366201,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Custom Headers",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 5.970391,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.proxy_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 4.962408,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-05",
+          "lang": "zh",
+          "question": "解析响应 JSON 的方法在哪里实现？",
+          "gold": "Response.json",
+          "rank": 3,
+          "file_rank": 3,
+          "top": [
+            {
+              "title": "JSONDecodeError",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 8.524545,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "JSON Response Content",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 5.099566,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Response.json",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 5.00534,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "InvalidJSONError",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 4.95214,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "JSONDecodeError.__init__",
+              "kind": "method",
+              "path": "src/requests/exceptions.py",
+              "score": 4.784161,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-06",
+          "lang": "zh",
+          "question": "如何把带有非法字符的 URL 重新编码？",
+          "gold": "requote_uri",
+          "rank": null,
+          "file_rank": null,
+          "top": [
+            {
+              "title": "RequestEncodingMixin.path_url",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 3.128688,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "PreparedRequest.prepare_url",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 3.014841,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "InvalidProxyURL",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 3.012203,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "URLRequired",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 2.893833,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "InvalidURL",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 2.868253,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-07",
+          "lang": "zh",
+          "question": "代理设置是从哪些环境变量读取的？",
+          "gold": "get_environ_proxies",
+          "rank": null,
+          "file_rank": null,
+          "top": []
+        },
+        {
+          "id": "zh-08",
+          "lang": "zh",
+          "question": "HTTPAdapter 是在哪里初始化连接池的？",
+          "gold": "HTTPAdapter.init_poolmanager",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPAdapter.add_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 14.004441,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.proxy_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 11.644757,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Example: Specific SSL Version",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 11.609806,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 11.400326,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Transport Adapters",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 11.29059,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-09",
+          "lang": "zh",
+          "question": "重定向到不同主机后，之前的认证信息是在哪里被重新处理的？",
+          "gold": "SessionRedirectMixin.rebuild_auth",
+          "rank": null,
+          "file_rank": null,
+          "top": []
+        },
+        {
+          "id": "zh-10",
+          "lang": "zh",
+          "question": "发送请求前，Session 如何把环境变量里的代理等设置合并进来？",
+          "gold": "Session.merge_environment_settings",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "session",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 4.247676,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Request Sessions",
+              "kind": "doc",
+              "path": "docs/api.rst",
+              "score": 3.951436,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Session Objects",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 3.842331,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "requests.sessions",
+              "kind": "module",
+              "path": "src/requests/sessions.py",
+              "score": 3.76835,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Session Objects",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 3.72591,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-01",
+          "lang": "en",
+          "question": "Where is the retry configuration passed to the connection pool when an HTTPAdapter sends a request?",
+          "gold": "HTTPAdapter.send",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPAdapter.__init__",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 26.393592,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 23.539222,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.init_poolmanager",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 23.063278,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Example: Specific SSL Version",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 22.500468,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Example: Automatic Retries",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 22.44159,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-02",
+          "lang": "en",
+          "question": "Where is the default headers dictionary for a new request built?",
+          "gold": "default_headers",
+          "rank": null,
+          "file_rank": null,
+          "top": [
+            {
+              "title": "MockRequest.get_header",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 15.004566,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "MockRequest.get_new_headers",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 13.040334,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "PreparedRequest.__init__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 12.229032,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Session.__init__",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 12.227109,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Header Ordering",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 12.17886,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-03",
+          "lang": "en",
+          "question": "How are cookies extracted from a response into the cookie jar?",
+          "gold": "extract_cookies_to_jar",
+          "rank": 3,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "Cookies",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 20.960751,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "merge_cookies",
+              "kind": "function",
+              "path": "src/requests/cookies.py",
+              "score": 20.798456,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "extract_cookies_to_jar",
+              "kind": "function",
+              "path": "src/requests/cookies.py",
+              "score": 20.591828,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "PreparedRequest.prepare_cookies",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 19.889589,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "requests.cookies",
+              "kind": "module",
+              "path": "src/requests/cookies.py",
+              "score": 19.552408,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-04",
+          "lang": "en",
+          "question": "Where is a custom HTTPAdapter mounted for a URL prefix?",
+          "gold": "Session.mount",
+          "rank": 4,
+          "file_rank": 3,
+          "top": [
+            {
+              "title": "Transport Adapters",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 23.987146,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 16.099353,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Session.get_adapter",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 15.767716,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Session.mount",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 15.225409,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.add_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 14.004441,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-05",
+          "lang": "en",
+          "question": "Where are request hooks dispatched after a response is received?",
+          "gold": "dispatch_hook",
+          "rank": 5,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "merge_hooks",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 16.533741,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "requests.hooks",
+              "kind": "module",
+              "path": "src/requests/hooks.py",
+              "score": 16.467197,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Event Hooks",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 15.596751,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Event Hooks",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 15.310432,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "dispatch_hook",
+              "kind": "function",
+              "path": "src/requests/hooks.py",
+              "score": 14.617586,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-06",
+          "lang": "en",
+          "question": "Which method raises an HTTPError when the response status code indicates a failure?",
+          "gold": "Response.raise_for_status",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Response.raise_for_status",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 29.58732,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Errors and Exceptions",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 27.179514,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Response Status Codes",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 27.150512,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Response.ok",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 26.722598,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "JSON Response Content",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 23.306205,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-07",
+          "lang": "en",
+          "question": "How does the library determine the default encoding from response headers?",
+          "gold": "get_encoding_from_headers",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "default_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 14.780918,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Encodings",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 14.677668,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Response.apparent_encoding",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 13.377549,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.build_response",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 11.873528,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            },
+            {
+              "title": "Request and Response Objects",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 11.790284,
+              "reasons": [
+                "BM25 关键词"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "dense": {
+      "mode": "dense",
+      "metrics": {
+        "hit@1": 0.2353,
+        "hit@3": 0.3529,
+        "hit@5": 0.3529,
+        "mrr": 0.2843,
+        "file_hit@5": 0.8824,
+        "counts": {
+          "hit@1": 4,
+          "hit@3": 6,
+          "hit@5": 6,
+          "mrr": 4.833333333333333,
+          "file_hit@5": 15
+        }
+      },
+      "by_lang": {
+        "zh": {
+          "n": 10,
+          "hit@1": 0.0,
+          "hit@3": 0.1,
+          "hit@5": 0.1,
+          "mrr": 0.0333
+        },
+        "en": {
+          "n": 7,
+          "hit@1": 0.5714,
+          "hit@3": 0.7143,
+          "hit@5": 0.7143,
+          "mrr": 0.6429
+        }
+      },
+      "rows": [
+        {
+          "id": "zh-01",
+          "lang": "zh",
+          "question": "Session 是如何把 Request 对象组装成 PreparedRequest 的？",
+          "gold": "Session.prepare_request",
+          "rank": null,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "requests.models",
+              "kind": "module",
+              "path": "src/requests/models.py",
+              "score": 0.903743,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.sessions",
+              "kind": "module",
+              "path": "src/requests/sessions.py",
+              "score": 0.897697,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "PreparedRequest",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.895103,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.893743,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Session",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.889987,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-02",
+          "lang": "zh",
+          "question": "重定向响应的处理逻辑在哪个方法里？",
+          "gold": "SessionRedirectMixin.resolve_redirects",
+          "rank": null,
+          "file_rank": null,
+          "top": [
+            {
+              "title": "requests.status_codes",
+              "kind": "module",
+              "path": "src/requests/status_codes.py",
+              "score": 0.856123,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.hooks",
+              "kind": "module",
+              "path": "src/requests/hooks.py",
+              "score": 0.849786,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests._internal_utils",
+              "kind": "module",
+              "path": "src/requests/_internal_utils.py",
+              "score": 0.845829,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.compat",
+              "kind": "module",
+              "path": "src/requests/compat.py",
+              "score": 0.845667,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.structures",
+              "kind": "module",
+              "path": "src/requests/structures.py",
+              "score": 0.843128,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-03",
+          "lang": "zh",
+          "question": "流式下载大文件时，按块迭代读取响应内容靠哪个方法？",
+          "gold": "Response.iter_content",
+          "rank": null,
+          "file_rank": null,
+          "top": [
+            {
+              "title": "requests.compat",
+              "kind": "module",
+              "path": "src/requests/compat.py",
+              "score": 0.860226,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.adapters",
+              "kind": "module",
+              "path": "src/requests/adapters.py",
+              "score": 0.857248,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests._internal_utils",
+              "kind": "module",
+              "path": "src/requests/_internal_utils.py",
+              "score": 0.857107,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests",
+              "kind": "module",
+              "path": "src/requests/__init__.py",
+              "score": 0.856841,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.855491,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-04",
+          "lang": "zh",
+          "question": "HTTP 基本认证的 Authorization 请求头是怎么生成的？",
+          "gold": "_basic_auth_str",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPDigestAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.875678,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPBasicAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.875303,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.auth",
+              "kind": "module",
+              "path": "src/requests/auth.py",
+              "score": 0.869347,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.858453,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.adapters",
+              "kind": "module",
+              "path": "src/requests/adapters.py",
+              "score": 0.858128,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-05",
+          "lang": "zh",
+          "question": "解析响应 JSON 的方法在哪里实现？",
+          "gold": "Response.json",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Response",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.866205,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.exceptions",
+              "kind": "module",
+              "path": "src/requests/exceptions.py",
+              "score": 0.860887,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.models",
+              "kind": "module",
+              "path": "src/requests/models.py",
+              "score": 0.859286,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPDigestAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.859158,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.compat",
+              "kind": "module",
+              "path": "src/requests/compat.py",
+              "score": 0.857916,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-06",
+          "lang": "zh",
+          "question": "如何把带有非法字符的 URL 重新编码？",
+          "gold": "requote_uri",
+          "rank": 3,
+          "file_rank": 3,
+          "top": [
+            {
+              "title": "requests._internal_utils",
+              "kind": "module",
+              "path": "src/requests/_internal_utils.py",
+              "score": 0.860148,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.859804,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requote_uri",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.858804,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.compat",
+              "kind": "module",
+              "path": "src/requests/compat.py",
+              "score": 0.858367,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.api",
+              "kind": "module",
+              "path": "src/requests/api.py",
+              "score": 0.854981,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-07",
+          "lang": "zh",
+          "question": "代理设置是从哪些环境变量读取的？",
+          "gold": "get_environ_proxies",
+          "rank": null,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "requests._types",
+              "kind": "module",
+              "path": "src/requests/_types.py",
+              "score": 0.868187,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.utils",
+              "kind": "module",
+              "path": "src/requests/utils.py",
+              "score": 0.857193,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.85517,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.852928,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.adapters",
+              "kind": "module",
+              "path": "src/requests/adapters.py",
+              "score": 0.851842,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-08",
+          "lang": "zh",
+          "question": "HTTPAdapter 是在哪里初始化连接池的？",
+          "gold": "HTTPAdapter.init_poolmanager",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "requests.adapters",
+              "kind": "module",
+              "path": "src/requests/adapters.py",
+              "score": 0.882823,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "BaseAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.864631,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.858648,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Response",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.858064,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.exceptions",
+              "kind": "module",
+              "path": "src/requests/exceptions.py",
+              "score": 0.856066,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-09",
+          "lang": "zh",
+          "question": "重定向到不同主机后，之前的认证信息是在哪里被重新处理的？",
+          "gold": "SessionRedirectMixin.rebuild_auth",
+          "rank": null,
+          "file_rank": 3,
+          "top": [
+            {
+              "title": "requests.status_codes",
+              "kind": "module",
+              "path": "src/requests/status_codes.py",
+              "score": 0.857104,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.compat",
+              "kind": "module",
+              "path": "src/requests/compat.py",
+              "score": 0.856525,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.854208,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.exceptions",
+              "kind": "module",
+              "path": "src/requests/exceptions.py",
+              "score": 0.852128,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.sessions",
+              "kind": "module",
+              "path": "src/requests/sessions.py",
+              "score": 0.850999,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-10",
+          "lang": "zh",
+          "question": "发送请求前，Session 如何把环境变量里的代理等设置合并进来？",
+          "gold": "Session.merge_environment_settings",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "requests.sessions",
+              "kind": "module",
+              "path": "src/requests/sessions.py",
+              "score": 0.885976,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.87999,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.utils",
+              "kind": "module",
+              "path": "src/requests/utils.py",
+              "score": 0.879819,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.exceptions",
+              "kind": "module",
+              "path": "src/requests/exceptions.py",
+              "score": 0.868135,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.cookies",
+              "kind": "module",
+              "path": "src/requests/cookies.py",
+              "score": 0.866932,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-01",
+          "lang": "en",
+          "question": "Where is the retry configuration passed to the connection pool when an HTTPAdapter sends a request?",
+          "gold": "HTTPAdapter.send",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPAdapter.__init__",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.896187,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.883732,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.867129,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.close",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.864191,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Example: Automatic Retries",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.862006,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-02",
+          "lang": "en",
+          "question": "Where is the default headers dictionary for a new request built?",
+          "gold": "default_headers",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "default_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.889262,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Header Ordering",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.872003,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "MockRequest.get_new_headers",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.871648,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "PreparedRequest.__init__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.869629,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "PreparedRequest.prepare_headers",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.863477,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-03",
+          "lang": "en",
+          "question": "How are cookies extracted from a response into the cookie jar?",
+          "gold": "extract_cookies_to_jar",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "extract_cookies_to_jar",
+              "kind": "function",
+              "path": "src/requests/cookies.py",
+              "score": 0.90176,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "dict_from_cookiejar",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.892701,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "RequestsCookieJar.iterkeys",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.87636,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "RequestsCookieJar.keys",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.876334,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "RequestsCookieJar.values",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.875449,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-04",
+          "lang": "en",
+          "question": "Where is a custom HTTPAdapter mounted for a URL prefix?",
+          "gold": "Session.mount",
+          "rank": 2,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "Transport Adapters",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.873256,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Session.mount",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.863758,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.add_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.859646,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.proxy_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.859455,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.852789,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-05",
+          "lang": "en",
+          "question": "Where are request hooks dispatched after a response is received?",
+          "gold": "dispatch_hook",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "dispatch_hook",
+              "kind": "function",
+              "path": "src/requests/hooks.py",
+              "score": 0.875362,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Event Hooks",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.86204,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "requests.hooks",
+              "kind": "module",
+              "path": "src/requests/hooks.py",
+              "score": 0.858319,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Event Hooks",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.85671,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "merge_hooks",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 0.853773,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-06",
+          "lang": "en",
+          "question": "Which method raises an HTTPError when the response status code indicates a failure?",
+          "gold": "Response.raise_for_status",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Response.raise_for_status",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.882209,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Response.ok",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.877544,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Response Status Codes",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 0.87045,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Response.__bool__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.868469,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Response.__nonzero__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.867512,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-07",
+          "lang": "en",
+          "question": "How does the library determine the default encoding from response headers?",
+          "gold": "get_encoding_from_headers",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "default_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.888133,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Response.apparent_encoding",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.88112,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Encodings",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.876649,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Response.text",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.871468,
+              "reasons": [
+                "语义向量"
+              ]
+            },
+            {
+              "title": "Response Content",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 0.869928,
+              "reasons": [
+                "语义向量"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "metrics": {
+        "hit@1": 0.1176,
+        "hit@3": 0.4118,
+        "hit@5": 0.4706,
+        "mrr": 0.2402,
+        "file_hit@5": 1.0,
+        "counts": {
+          "hit@1": 2,
+          "hit@3": 7,
+          "hit@5": 8,
+          "mrr": 4.083333333333334,
+          "file_hit@5": 17
+        }
+      },
+      "by_lang": {
+        "zh": {
+          "n": 10,
+          "hit@1": 0.0,
+          "hit@3": 0.3,
+          "hit@5": 0.3,
+          "mrr": 0.1
+        },
+        "en": {
+          "n": 7,
+          "hit@1": 0.2857,
+          "hit@3": 0.5714,
+          "hit@5": 0.7143,
+          "mrr": 0.4405
+        }
+      },
+      "rows": [
+        {
+          "id": "zh-01",
+          "lang": "zh",
+          "question": "Session 是如何把 Request 对象组装成 PreparedRequest 的？",
+          "gold": "Session.prepare_request",
+          "rank": 3,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.03254,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Prepared Requests",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.031258,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Session.prepare_request",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.030835,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Request.prepare",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.029469,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "PreparedRequest",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.029462,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-02",
+          "lang": "zh",
+          "question": "重定向响应的处理逻辑在哪个方法里？",
+          "gold": "SessionRedirectMixin.resolve_redirects",
+          "rank": null,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.028571,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.027588,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPDigestAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.027402,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SupportsItems",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.026879,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.026491,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-03",
+          "lang": "zh",
+          "question": "流式下载大文件时，按块迭代读取响应内容靠哪个方法？",
+          "gold": "Response.iter_content",
+          "rank": null,
+          "file_rank": 5,
+          "top": [
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.032292,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SupportsItems",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.028898,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "BaseAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.028405,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPDigestAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.028382,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.028039,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-04",
+          "lang": "zh",
+          "question": "HTTP 基本认证的 Authorization 请求头是怎么生成的？",
+          "gold": "_basic_auth_str",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPBasicAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.030952,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.029762,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.auth",
+              "kind": "module",
+              "path": "src/requests/auth.py",
+              "score": 0.028034,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.028021,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPBasicAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.027032,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-05",
+          "lang": "zh",
+          "question": "解析响应 JSON 的方法在哪里实现？",
+          "gold": "Response.json",
+          "rank": 3,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "JSONDecodeError",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 0.031159,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.028715,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response.json",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.028475,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.027783,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.exceptions",
+              "kind": "module",
+              "path": "src/requests/exceptions.py",
+              "score": 0.026598,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-06",
+          "lang": "zh",
+          "question": "如何把带有非法字符的 URL 重新编码？",
+          "gold": "requote_uri",
+          "rank": null,
+          "file_rank": 4,
+          "top": [
+            {
+              "title": "PreparedRequest.prepare_url",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.027629,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "RequestEncodingMixin.path_url",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.026101,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.api",
+              "kind": "module",
+              "path": "src/requests/api.py",
+              "score": 0.025726,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "urldefragauth",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.025487,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "MockRequest.get_full_url",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.024826,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-07",
+          "lang": "zh",
+          "question": "代理设置是从哪些环境变量读取的？",
+          "gold": "get_environ_proxies",
+          "rank": null,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "requests._types",
+              "kind": "module",
+              "path": "src/requests/_types.py",
+              "score": 0.016668,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.utils",
+              "kind": "module",
+              "path": "src/requests/utils.py",
+              "score": 0.016394,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.01613,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.015874,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.adapters",
+              "kind": "module",
+              "path": "src/requests/adapters.py",
+              "score": 0.015626,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-08",
+          "lang": "zh",
+          "question": "HTTPAdapter 是在哪里初始化连接池的？",
+          "gold": "HTTPAdapter.init_poolmanager",
+          "rank": 3,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "requests.adapters",
+              "kind": "module",
+              "path": "src/requests/adapters.py",
+              "score": 0.030556,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.add_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.030365,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.init_poolmanager",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.029211,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.028787,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.028219,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-09",
+          "lang": "zh",
+          "question": "重定向到不同主机后，之前的认证信息是在哪里被重新处理的？",
+          "gold": "SessionRedirectMixin.rebuild_auth",
+          "rank": null,
+          "file_rank": 3,
+          "top": [
+            {
+              "title": "requests.status_codes",
+              "kind": "module",
+              "path": "src/requests/status_codes.py",
+              "score": 0.016668,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.compat",
+              "kind": "module",
+              "path": "src/requests/compat.py",
+              "score": 0.016394,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.01613,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.exceptions",
+              "kind": "module",
+              "path": "src/requests/exceptions.py",
+              "score": 0.015874,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.sessions",
+              "kind": "module",
+              "path": "src/requests/sessions.py",
+              "score": 0.015626,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-10",
+          "lang": "zh",
+          "question": "发送请求前，Session 如何把环境变量里的代理等设置合并进来？",
+          "gold": "Session.merge_environment_settings",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "requests.sessions",
+              "kind": "module",
+              "path": "src/requests/sessions.py",
+              "score": 0.03254,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Session Objects",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.027757,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.027629,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Request Sessions",
+              "kind": "doc",
+              "path": "docs/api.rst",
+              "score": 0.027146,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Session",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.026974,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-01",
+          "lang": "en",
+          "question": "Where is the retry configuration passed to the connection pool when an HTTPAdapter sends a request?",
+          "gold": "HTTPAdapter.send",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPAdapter.__init__",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.033333,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.032787,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.init_poolmanager",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.031514,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.031514,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Example: Automatic Retries",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.03125,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-02",
+          "lang": "en",
+          "question": "Where is the default headers dictionary for a new request built?",
+          "gold": "default_headers",
+          "rank": 4,
+          "file_rank": 4,
+          "top": [
+            {
+              "title": "MockRequest.get_new_headers",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.032522,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Header Ordering",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.032018,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "PreparedRequest.__init__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.032002,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "default_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.031373,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "MockRequest.get_header",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.031159,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-03",
+          "lang": "en",
+          "question": "How are cookies extracted from a response into the cookie jar?",
+          "gold": "extract_cookies_to_jar",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "extract_cookies_to_jar",
+              "kind": "function",
+              "path": "src/requests/cookies.py",
+              "score": 0.032796,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Cookies",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 0.032051,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "dict_from_cookiejar",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.030679,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "RequestsCookieJar.iterkeys",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.030018,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "add_dict_to_cookiejar",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.02901,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-04",
+          "lang": "en",
+          "question": "Where is a custom HTTPAdapter mounted for a URL prefix?",
+          "gold": "Session.mount",
+          "rank": 2,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "Transport Adapters",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.033333,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Session.mount",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.032266,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.032018,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.add_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.031754,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.proxy_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.031258,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-05",
+          "lang": "en",
+          "question": "Where are request hooks dispatched after a response is received?",
+          "gold": "dispatch_hook",
+          "rank": 3,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "requests.hooks",
+              "kind": "module",
+              "path": "src/requests/hooks.py",
+              "score": 0.032522,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Event Hooks",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.032522,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "dispatch_hook",
+              "kind": "function",
+              "path": "src/requests/hooks.py",
+              "score": 0.032292,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "merge_hooks",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 0.032292,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Event Hooks",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.031746,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-06",
+          "lang": "en",
+          "question": "Which method raises an HTTPError when the response status code indicates a failure?",
+          "gold": "Response.raise_for_status",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Response.raise_for_status",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.033333,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response.ok",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.032266,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response Status Codes",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 0.032258,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Errors and Exceptions",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 0.031778,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response.__bool__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.031025,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-07",
+          "lang": "en",
+          "question": "How does the library determine the default encoding from response headers?",
+          "gold": "get_encoding_from_headers",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "default_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.033333,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response.apparent_encoding",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.032522,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Encodings",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.032522,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "get_unicode_from_response",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.029851,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response.text",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.029762,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "mode": "hybrid_rerank",
+      "metrics": {
+        "hit@1": 0.1765,
+        "hit@3": 0.2941,
+        "hit@5": 0.4706,
+        "mrr": 0.2637,
+        "file_hit@5": 0.8235,
+        "counts": {
+          "hit@1": 3,
+          "hit@3": 5,
+          "hit@5": 8,
+          "mrr": 4.483333333333333,
+          "file_hit@5": 14
+        }
+      },
+      "by_lang": {
+        "zh": {
+          "n": 10,
+          "hit@1": 0.1,
+          "hit@3": 0.2,
+          "hit@5": 0.3,
+          "mrr": 0.1583
+        },
+        "en": {
+          "n": 7,
+          "hit@1": 0.2857,
+          "hit@3": 0.4286,
+          "hit@5": 0.7143,
+          "mrr": 0.4143
+        }
+      },
+      "rows": [
+        {
+          "id": "zh-01",
+          "lang": "zh",
+          "question": "Session 是如何把 Request 对象组装成 PreparedRequest 的？",
+          "gold": "Session.prepare_request",
+          "rank": 4,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "PreparedRequest",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.638006,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "session",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 0.616018,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.583479,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Session.prepare_request",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.583404,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Session",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.574307,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "同模块上下文"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-02",
+          "lang": "zh",
+          "question": "重定向响应的处理逻辑在哪个方法里？",
+          "gold": "SessionRedirectMixin.resolve_redirects",
+          "rank": null,
+          "file_rank": null,
+          "top": [
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.515423,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SupportsItems",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.474507,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "RequestException",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 0.470871,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "MockResponse",
+              "kind": "class",
+              "path": "src/requests/cookies.py",
+              "score": 0.461223,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "RequestHooksMixin",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.453937,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-03",
+          "lang": "zh",
+          "question": "流式下载大文件时，按块迭代读取响应内容靠哪个方法？",
+          "gold": "Response.iter_content",
+          "rank": null,
+          "file_rank": null,
+          "top": [
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.519243,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SupportsItems",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.46429,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "MockResponse",
+              "kind": "class",
+              "path": "src/requests/cookies.py",
+              "score": 0.45552,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "AuthBase",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.444305,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "BaseAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.437961,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-04",
+          "lang": "zh",
+          "question": "HTTP 基本认证的 Authorization 请求头是怎么生成的？",
+          "gold": "_basic_auth_str",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPBasicAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.581237,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.545624,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPDigestAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.445366,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.442957,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPBasicAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.406526,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-05",
+          "lang": "zh",
+          "question": "解析响应 JSON 的方法在哪里实现？",
+          "gold": "Response.json",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Response.json",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.777928,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "JSONDecodeError",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 0.552724,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "JSONDecodeError.__init__",
+              "kind": "method",
+              "path": "src/requests/exceptions.py",
+              "score": 0.477263,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "JSONDecodeError.__reduce__",
+              "kind": "method",
+              "path": "src/requests/exceptions.py",
+              "score": 0.461901,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "guess_json_utf",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.417762,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-06",
+          "lang": "zh",
+          "question": "如何把带有非法字符的 URL 重新编码？",
+          "gold": "requote_uri",
+          "rank": null,
+          "file_rank": 4,
+          "top": [
+            {
+              "title": "PreparedRequest.prepare_url",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.574679,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "RequestEncodingMixin.path_url",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.560104,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "MockRequest.get_full_url",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.523766,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "get_auth_from_url",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.501187,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "urldefragauth",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.48353,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-07",
+          "lang": "zh",
+          "question": "代理设置是从哪些环境变量读取的？",
+          "gold": "get_environ_proxies",
+          "rank": null,
+          "file_rank": 4,
+          "top": [
+            {
+              "title": "SupportsRead",
+              "kind": "class",
+              "path": "src/requests/_types.py",
+              "score": 0.309719,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests._types",
+              "kind": "module",
+              "path": "src/requests/_types.py",
+              "score": 0.3075,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.297138,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.utils",
+              "kind": "module",
+              "path": "src/requests/utils.py",
+              "score": 0.27196,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "BaseAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.245025,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-08",
+          "lang": "zh",
+          "question": "HTTPAdapter 是在哪里初始化连接池的？",
+          "gold": "HTTPAdapter.init_poolmanager",
+          "rank": 3,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPAdapter.add_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.667353,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.632023,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.init_poolmanager",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.60783,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.607143,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.__setstate__",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.598143,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-09",
+          "lang": "zh",
+          "question": "重定向到不同主机后，之前的认证信息是在哪里被重新处理的？",
+          "gold": "SessionRedirectMixin.rebuild_auth",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "SessionRedirectMixin",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.354343,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.status_codes",
+              "kind": "module",
+              "path": "src/requests/status_codes.py",
+              "score": 0.3075,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.compat",
+              "kind": "module",
+              "path": "src/requests/compat.py",
+              "score": 0.298457,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.exceptions",
+              "kind": "module",
+              "path": "src/requests/exceptions.py",
+              "score": 0.271176,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "requests.sessions",
+              "kind": "module",
+              "path": "src/requests/sessions.py",
+              "score": 0.261125,
+              "reasons": [
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-10",
+          "lang": "zh",
+          "question": "发送请求前，Session 如何把环境变量里的代理等设置合并进来？",
+          "gold": "Session.merge_environment_settings",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "session",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 0.619413,
+              "reasons": [
+                "BM25 关键词",
+                "RRF 融合",
+                "符号名精确命中",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "Session",
+              "kind": "class",
+              "path": "src/requests/sessions.py",
+              "score": 0.572394,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "requests.sessions",
+              "kind": "module",
+              "path": "src/requests/sessions.py",
+              "score": 0.478277,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Session Objects",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.474517,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Request Sessions",
+              "kind": "doc",
+              "path": "docs/api.rst",
+              "score": 0.47247,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-01",
+          "lang": "en",
+          "question": "Where is the retry configuration passed to the connection pool when an HTTPAdapter sends a request?",
+          "gold": "HTTPAdapter.send",
+          "rank": null,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPAdapter.__init__",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.675,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.65214,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.build_connection_pool_key_attributes",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.641713,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.641572,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.init_poolmanager",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.628259,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-02",
+          "lang": "en",
+          "question": "Where is the default headers dictionary for a new request built?",
+          "gold": "default_headers",
+          "rank": 5,
+          "file_rank": 5,
+          "top": [
+            {
+              "title": "Session.request",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.812312,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "request",
+              "kind": "function",
+              "path": "src/requests/api.py",
+              "score": 0.794772,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "MockRequest.get_new_headers",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.682076,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "MockRequest.get_header",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.62183,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "default_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.615795,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-03",
+          "lang": "en",
+          "question": "How are cookies extracted from a response into the cookie jar?",
+          "gold": "extract_cookies_to_jar",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "extract_cookies_to_jar",
+              "kind": "function",
+              "path": "src/requests/cookies.py",
+              "score": 0.651612,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "PreparedRequest.prepare_cookies",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.588544,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "RequestsCookieJar.keys",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.567838,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "merge_cookies",
+              "kind": "function",
+              "path": "src/requests/cookies.py",
+              "score": 0.549022,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "RequestsCookieJar.itervalues",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.546701,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-04",
+          "lang": "en",
+          "question": "Where is a custom HTTPAdapter mounted for a URL prefix?",
+          "gold": "Session.mount",
+          "rank": null,
+          "file_rank": null,
+          "top": [
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.596025,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.request_url",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.589192,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.add_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.577789,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.proxy_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.568453,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.proxy_manager_for",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.567476,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-05",
+          "lang": "en",
+          "question": "Where are request hooks dispatched after a response is received?",
+          "gold": "dispatch_hook",
+          "rank": 5,
+          "file_rank": 5,
+          "top": [
+            {
+              "title": "merge_hooks",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 0.634312,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "PreparedRequest.prepare_hooks",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.609308,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "RequestHooksMixin.register_hook",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.60803,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "RequestHooksMixin.deregister_hook",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.598737,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "dispatch_hook",
+              "kind": "function",
+              "path": "src/requests/hooks.py",
+              "score": 0.580393,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-06",
+          "lang": "en",
+          "question": "Which method raises an HTTPError when the response status code indicates a failure?",
+          "gold": "Response.raise_for_status",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Response.raise_for_status",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.71,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPError",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 0.600573,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "Response.ok",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.575531,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Response.__bool__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.503344,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Response.__nonzero__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.498705,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-07",
+          "lang": "en",
+          "question": "How does the library determine the default encoding from response headers?",
+          "gold": "get_encoding_from_headers",
+          "rank": 2,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "default_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.655,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "get_encoding_from_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.617155,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "Response.apparent_encoding",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.592959,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Encodings",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.539199,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response.__init__",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.513196,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "hybrid_rerank_exp": {
+      "mode": "hybrid_rerank_exp",
+      "metrics": {
+        "hit@1": 0.7059,
+        "hit@3": 0.9412,
+        "hit@5": 1.0,
+        "mrr": 0.8157,
+        "file_hit@5": 1.0,
+        "counts": {
+          "hit@1": 12,
+          "hit@3": 16,
+          "hit@5": 17,
+          "mrr": 13.866666666666667,
+          "file_hit@5": 17
+        }
+      },
+      "by_lang": {
+        "zh": {
+          "n": 10,
+          "hit@1": 0.6,
+          "hit@3": 0.9,
+          "hit@5": 1.0,
+          "mrr": 0.7367
+        },
+        "en": {
+          "n": 7,
+          "hit@1": 0.8571,
+          "hit@3": 1.0,
+          "hit@5": 1.0,
+          "mrr": 0.9286
+        }
+      },
+      "rows": [
+        {
+          "id": "zh-01",
+          "lang": "zh",
+          "question": "Session 是如何把 Request 对象组装成 PreparedRequest 的？",
+          "gold": "Session.prepare_request",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Session.prepare_request",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 1.02,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "Request.prepare",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.901497,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "merge_setting",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 0.77642,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "PreparedRequest.prepare",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.769144,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "Session.request",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.665443,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "调用图邻近"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-02",
+          "lang": "zh",
+          "question": "重定向响应的处理逻辑在哪个方法里？",
+          "gold": "SessionRedirectMixin.resolve_redirects",
+          "rank": 5,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "SessionRedirectMixin.get_redirect_target",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.605,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Response.is_redirect",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.589513,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPDigestAuth.handle_redirect",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.571351,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Response.is_permanent_redirect",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.564248,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin.resolve_redirects",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.526339,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-03",
+          "lang": "zh",
+          "question": "流式下载大文件时，按块迭代读取响应内容靠哪个方法？",
+          "gold": "Response.iter_content",
+          "rank": 2,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Response.content",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.870713,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "Response.iter_content",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.789981,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "Raw Response Content",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 0.658275,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "文档意图"
+              ]
+            },
+            {
+              "title": "Chunk-Encoded Requests",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.624678,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "文档意图"
+              ]
+            },
+            {
+              "title": "Streaming Requests",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.601443,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "文档意图"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-04",
+          "lang": "zh",
+          "question": "HTTP 基本认证的 Authorization 请求头是怎么生成的？",
+          "gold": "_basic_auth_str",
+          "rank": 3,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPBasicAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.62,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.552144,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "_basic_auth_str",
+              "kind": "function",
+              "path": "src/requests/auth.py",
+              "score": 0.541612,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "HTTPBasicAuth.__init__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.537189,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPBasicAuth",
+              "kind": "class",
+              "path": "src/requests/auth.py",
+              "score": 0.528929,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-05",
+          "lang": "zh",
+          "question": "解析响应 JSON 的方法在哪里实现？",
+          "gold": "Response.json",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Response.json",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 1.000341,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "Response",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.59082,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "post",
+              "kind": "function",
+              "path": "src/requests/api.py",
+              "score": 0.557625,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Session.post",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.554475,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "PreparedRequest.prepare_body",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.520836,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-06",
+          "lang": "zh",
+          "question": "如何把带有非法字符的 URL 重新编码？",
+          "gold": "requote_uri",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "requote_uri",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.585,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "unquote_unreserved",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.481249,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "PreparedRequest.prepare_url",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.430089,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "RequestEncodingMixin",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.403452,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Response.apparent_encoding",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.381547,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-07",
+          "lang": "zh",
+          "question": "代理设置是从哪些环境变量读取的？",
+          "gold": "get_environ_proxies",
+          "rank": 3,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "Proxies",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.517848,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "proxy_bypass",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.517575,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "get_environ_proxies",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.516828,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Session.merge_environment_settings",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.496546,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "resolve_proxies",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.489293,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-08",
+          "lang": "zh",
+          "question": "HTTPAdapter 是在哪里初始化连接池的？",
+          "gold": "HTTPAdapter.init_poolmanager",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPAdapter.init_poolmanager",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.89,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.proxy_manager_for",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.647901,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.__init__",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.61054,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.608576,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.__setstate__",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.608296,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-09",
+          "lang": "zh",
+          "question": "重定向到不同主机后，之前的认证信息是在哪里被重新处理的？",
+          "gold": "SessionRedirectMixin.rebuild_auth",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "SessionRedirectMixin.rebuild_auth",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.602758,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin.rebuild_proxies",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.52779,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin.should_strip_auth",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.481627,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPProxyAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.452802,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "HTTPBasicAuth.__call__",
+              "kind": "method",
+              "path": "src/requests/auth.py",
+              "score": 0.443817,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "zh-10",
+          "lang": "zh",
+          "question": "发送请求前，Session 如何把环境变量里的代理等设置合并进来？",
+          "gold": "Session.merge_environment_settings",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Session.merge_environment_settings",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.87,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "resolve_proxies",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.522231,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "SessionRedirectMixin.rebuild_proxies",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.513576,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "Prepared Requests",
+              "kind": "doc",
+              "path": "docs/user/advanced.rst",
+              "score": 0.486664,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "merge_setting",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 0.459362,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-01",
+          "lang": "en",
+          "question": "Where is the retry configuration passed to the connection pool when an HTTPAdapter sends a request?",
+          "gold": "HTTPAdapter.send",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "HTTPAdapter.send",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.824488,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.__init__",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.674849,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.init_poolmanager",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.627611,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection_with_tls_context",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.621455,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "HTTPAdapter",
+              "kind": "class",
+              "path": "src/requests/adapters.py",
+              "score": 0.61851,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-02",
+          "lang": "en",
+          "question": "Where is the default headers dictionary for a new request built?",
+          "gold": "default_headers",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "default_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.89,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "Session.request",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.729286,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "request",
+              "kind": "function",
+              "path": "src/requests/api.py",
+              "score": 0.697187,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "MockRequest.get_new_headers",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.593416,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.add_headers",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.566958,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-03",
+          "lang": "en",
+          "question": "How are cookies extracted from a response into the cookie jar?",
+          "gold": "extract_cookies_to_jar",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "extract_cookies_to_jar",
+              "kind": "function",
+              "path": "src/requests/cookies.py",
+              "score": 0.69,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "RequestsCookieJar.set",
+              "kind": "method",
+              "path": "src/requests/cookies.py",
+              "score": 0.688946,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "PreparedRequest.prepare_cookies",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.525138,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "get_cookie_header",
+              "kind": "function",
+              "path": "src/requests/cookies.py",
+              "score": 0.507033,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "merge_cookies",
+              "kind": "function",
+              "path": "src/requests/cookies.py",
+              "score": 0.502186,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-04",
+          "lang": "en",
+          "question": "Where is a custom HTTPAdapter mounted for a URL prefix?",
+          "gold": "Session.mount",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Session.mount",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.963199,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "session",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 0.638829,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.request_url",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.574811,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "Session.get_adapter",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.547962,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.get_connection",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.543795,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-05",
+          "lang": "en",
+          "question": "Where are request hooks dispatched after a response is received?",
+          "gold": "dispatch_hook",
+          "rank": 2,
+          "file_rank": 2,
+          "top": [
+            {
+              "title": "Session.request",
+              "kind": "method",
+              "path": "src/requests/sessions.py",
+              "score": 0.71803,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "dispatch_hook",
+              "kind": "function",
+              "path": "src/requests/hooks.py",
+              "score": 0.636431,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "merge_hooks",
+              "kind": "function",
+              "path": "src/requests/sessions.py",
+              "score": 0.595517,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "RequestHooksMixin.register_hook",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.575094,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "RequestHooksMixin.deregister_hook",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.561919,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-06",
+          "lang": "en",
+          "question": "Which method raises an HTTPError when the response status code indicates a failure?",
+          "gold": "Response.raise_for_status",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "Response.raise_for_status",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 1.000227,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "Response.ok",
+              "kind": "method",
+              "path": "src/requests/models.py",
+              "score": 0.562133,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "HTTPError",
+              "kind": "class",
+              "path": "src/requests/exceptions.py",
+              "score": 0.541152,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "调用图邻近"
+              ]
+            },
+            {
+              "title": "Response Status Codes",
+              "kind": "doc",
+              "path": "docs/user/quickstart.rst",
+              "score": 0.518615,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合"
+              ]
+            },
+            {
+              "title": "Response",
+              "kind": "class",
+              "path": "src/requests/models.py",
+              "score": 0.516652,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中",
+                "调用图邻近"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "en-07",
+          "lang": "en",
+          "question": "How does the library determine the default encoding from response headers?",
+          "gold": "get_encoding_from_headers",
+          "rank": 1,
+          "file_rank": 1,
+          "top": [
+            {
+              "title": "get_encoding_from_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.87,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名精确命中"
+              ]
+            },
+            {
+              "title": "get_unicode_from_response",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.582639,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关"
+              ]
+            },
+            {
+              "title": "get_encodings_from_content",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.525413,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "default_headers",
+              "kind": "function",
+              "path": "src/requests/utils.py",
+              "score": 0.524751,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "同模块上下文"
+              ]
+            },
+            {
+              "title": "HTTPAdapter.build_response",
+              "kind": "method",
+              "path": "src/requests/adapters.py",
+              "score": 0.512973,
+              "reasons": [
+                "BM25 关键词",
+                "语义向量",
+                "RRF 融合",
+                "符号名相关",
+                "调用图邻近"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,233 @@
+{
+ "zh-01": {
+  "rewritten_query": "requests 库中 Session 如何把 Request 对象组装成 PreparedRequest（涉及 prepare_request / prepare 流程）？",
+  "keywords": [
+   "Session",
+   "Request",
+   "PreparedRequest",
+   "prepare_request",
+   "Session.prepare_request",
+   "Request.prepare",
+   "requests",
+   "merge_setting"
+  ],
+  "mode": "llm"
+ },
+ "zh-02": {
+  "rewritten_query": "代码中处理重定向响应（redirect response）的逻辑位于哪个方法里？",
+  "keywords": [
+   "redirect",
+   "redirect response",
+   "handleRedirect",
+   "Location header",
+   "followRedirects",
+   "重定向",
+   "response handling"
+  ],
+  "mode": "llm"
+ },
+ "zh-03": {
+  "rewritten_query": "流式下载大文件时，按块迭代读取响应内容应该使用哪个方法？",
+  "keywords": [
+   "iter_content",
+   "iter_bytes",
+   "stream",
+   "chunked",
+   "iter_chunked",
+   "streaming download",
+   "response.content",
+   "requests"
+  ],
+  "mode": "llm"
+ },
+ "zh-04": {
+  "rewritten_query": "HTTP 基本认证（Basic Authentication）的 Authorization 请求头是如何生成的？",
+  "keywords": [
+   "Basic Authentication",
+   "Authorization header",
+   "Authorization",
+   "Basic",
+   "base64",
+   "credentials",
+   "username",
+   "password"
+  ],
+  "mode": "llm"
+ },
+ "zh-05": {
+  "rewritten_query": "解析响应 JSON 的方法在代码库中的哪里实现？",
+  "keywords": [
+   "解析响应 JSON",
+   "parse response JSON",
+   "parseResponseJson",
+   "response.json",
+   "JSON.parse",
+   "deserialize response",
+   "parse_response",
+   "response body"
+  ],
+  "mode": "llm"
+ },
+ "zh-06": {
+  "rewritten_query": "如何对包含非法字符的 URL 进行重新编码（URL 编码/百分号编码），将非法字符转换为合法编码形式？",
+  "keywords": [
+   "URL 编码",
+   "percent-encoding",
+   "encodeURIComponent",
+   "encodeURI",
+   "urlencode",
+   "quote",
+   "sanitize URL",
+   "illegal characters"
+  ],
+  "mode": "llm"
+ },
+ "zh-07": {
+  "rewritten_query": "代码中代理设置（proxy）是从哪些环境变量读取的？",
+  "keywords": [
+   "代理设置",
+   "proxy",
+   "环境变量",
+   "environment variables",
+   "HTTP_PROXY",
+   "HTTPS_PROXY",
+   "NO_PROXY",
+   "ALL_PROXY"
+  ],
+  "mode": "llm"
+ },
+ "zh-08": {
+  "rewritten_query": "在 requests 库中，HTTPAdapter 是在哪个方法或位置初始化连接池（poolmanager）的？",
+  "keywords": [
+   "HTTPAdapter",
+   "init_poolmanager",
+   "PoolManager",
+   "connection pool",
+   "requests.adapters",
+   "urllib3"
+  ],
+  "mode": "llm"
+ },
+ "zh-09": {
+  "rewritten_query": "当 HTTP 请求重定向到不同主机后，之前的认证信息（如 Authorization 头、Cookie、credentials）在代码的哪个位置被重新处理、清理或重新附加？",
+  "keywords": [
+   "跨主机重定向",
+   "认证信息",
+   "Authorization header",
+   "Cookie",
+   "credentials",
+   "redirect handler",
+   "stripSensitiveHeaders",
+   "cross-origin redirect"
+  ],
+  "mode": "llm"
+ },
+ "zh-10": {
+  "rewritten_query": "在发送 HTTP 请求前，requests 的 Session 如何通过 merge_environment_settings 将环境变量中的代理等设置合并到请求配置中？",
+  "keywords": [
+   "requests",
+   "Session",
+   "merge_environment_settings",
+   "proxies",
+   "trust_env",
+   "HTTP_PROXY",
+   "HTTPS_PROXY",
+   "NO_PROXY"
+  ],
+  "mode": "llm"
+ },
+ "en-01": {
+  "rewritten_query": "Where in the HTTPAdapter request flow is the retry configuration passed to the connection pool when sending a request?",
+  "keywords": [
+   "HTTPAdapter.send",
+   "max_retries",
+   "retries",
+   "connection pool",
+   "conn.urlopen",
+   "PoolManager",
+   "requests.adapters",
+   "urllib3"
+  ],
+  "mode": "llm"
+ },
+ "en-02": {
+  "rewritten_query": "Where in the code is the default headers dictionary constructed for a new request?",
+  "keywords": [
+   "default headers",
+   "headers dictionary",
+   "new request",
+   "build headers",
+   "request headers",
+   "default_headers",
+   "initialize request",
+   "HTTP client"
+  ],
+  "mode": "llm"
+ },
+ "en-03": {
+  "rewritten_query": "How are cookies extracted from an HTTP response into the cookie jar?",
+  "keywords": [
+   "cookies",
+   "cookie jar",
+   "extract_cookies",
+   "CookieJar",
+   "Set-Cookie",
+   "response headers",
+   "http.cookiejar"
+  ],
+  "mode": "llm"
+ },
+ "en-04": {
+  "rewritten_query": "Find where a custom HTTPAdapter is mounted on a requests Session for a specific URL prefix.",
+  "keywords": [
+   "HTTPAdapter",
+   "mount",
+   "URL prefix",
+   "requests.Session",
+   "custom adapter",
+   "session.mount",
+   "prefix"
+  ],
+  "mode": "llm"
+ },
+ "en-05": {
+  "rewritten_query": "Where in the code are request hooks dispatched after a response is received?",
+  "keywords": [
+   "request hooks",
+   "dispatch hooks",
+   "response received",
+   "after response",
+   "onResponse",
+   "interceptor",
+   "middleware",
+   "hook lifecycle"
+  ],
+  "mode": "llm"
+ },
+ "en-06": {
+  "rewritten_query": "Which method raises an HTTPError when the response status code indicates a failure?",
+  "keywords": [
+   "raise_for_status",
+   "HTTPError",
+   "response status code",
+   "failure",
+   "Response.raise_for_status",
+   "requests"
+  ],
+  "mode": "llm"
+ },
+ "en-07": {
+  "rewritten_query": "How does the library determine the default encoding from HTTP response headers?",
+  "keywords": [
+   "encoding",
+   "response headers",
+   "Content-Type",
+   "charset",
+   "get_encoding_from_headers",
+   "default_encoding",
+   "Response",
+   "http client"
+  ],
+  "mode": "llm"
+ }
+}

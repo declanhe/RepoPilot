@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RepoPilot · 开源项目智能导览</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/vendor/tabler.min.css">
+  <link rel="stylesheet" href="/static/vendor/tabler-icons.min.css">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="rp-shell">
+  <!-- ================= Sidebar ================= -->
+  <aside class="rp-sidebar" id="rp-sidebar">
+    <a class="rp-brand" href="#overview" data-goto="overview">
+      <span class="rp-brand-mark">RP</span>
+      <span class="rp-brand-text">
+        <strong>RepoPilot</strong>
+        <small>开源项目导览</small>
+      </span>
+    </a>
+
+    <nav class="rp-nav">
+      <div class="rp-nav-label">工作台</div>
+      <a class="rp-nav-item active" data-view="overview" href="#overview">
+        <i class="ti ti-layout-dashboard"></i><span>项目概览</span>
+      </a>
+      <a class="rp-nav-item" data-view="ask" href="#ask">
+        <i class="ti ti-message-2"></i><span>智能问答</span>
+      </a>
+      <a class="rp-nav-item" data-view="graph" href="#graph">
+        <i class="ti ti-topology-star-3"></i><span>代码图谱</span>
+      </a>
+      <a class="rp-nav-item" data-view="path" href="#path">
+        <i class="ti ti-route"></i><span>学习路径</span>
+      </a>
+      <a class="rp-nav-item" data-view="impact" href="#impact">
+        <i class="ti ti-shield-check"></i><span>影响分析</span>
+      </a>
+    </nav>
+
+    <div class="rp-nav-label rp-nav-label-gap">资源</div>
+    <button class="rp-nav-item rp-nav-btn" id="open-help" type="button">
+      <i class="ti ti-help-circle"></i><span>使用帮助</span>
+    </button>
+
+    <div class="rp-sidebar-foot">
+      <div class="rp-nav-label">当前项目</div>
+      <select id="project-select" class="form-select rp-project-select" aria-label="选择项目"></select>
+      <button class="rp-btn rp-btn-dark-soft w-100 mt-2" id="open-ingest">
+        <i class="ti ti-folder-plus"></i><span>导入新项目</span>
+      </button>
+      <div class="rp-sidebar-note">
+        <i class="ti ti-database"></i>
+        <span>索引完全构建在本地，代码与问题不会上传。</span>
+      </div>
+    </div>
+  </aside>
+  <div class="rp-sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- ================= Main ================= -->
+  <div class="rp-main">
+    <header class="rp-topbar">
+      <div class="rp-topbar-left">
+        <button class="rp-menu-btn" id="menu-btn" aria-label="菜单"><i class="ti ti-menu-2"></i></button>
+        <div>
+          <div class="rp-crumb" id="top-crumb">工作台 / 项目概览</div>
+          <h1 class="rp-topbar-title" id="top-title">加载中…</h1>
+        </div>
+      </div>
+      <div class="rp-topbar-right">
+        <span class="rp-chip" id="llm-chip"><span class="rp-dot"></span><span>LLM</span></span>
+        <span class="rp-chip rp-chip-muted" id="top-project-chip"><i class="ti ti-database"></i><span>—</span></span>
+      </div>
+    </header>
+
+    <main class="rp-content">
+      <!-- ============ Onboarding (no projects yet) ============ -->
+      <section class="rp-onboarding" id="rp-onboarding" hidden>
+        <div class="rp-onboarding-head">
+          <div class="rp-eyebrow">GET STARTED</div>
+          <h2>先让 RepoPilot 读一遍代码</h2>
+          <p>导入一个 Python 仓库后，可以问「某个功能在哪实现」、生成学习路径、查看调用图谱，并在改代码前评估影响范围。</p>
+        </div>
+        <div class="rp-onboarding-grid">
+          <div class="rp-onboarding-card rp-onboarding-primary">
+            <div class="rp-onboarding-icon"><i class="ti ti-sparkles"></i></div>
+            <h3>先看看示例</h3>
+            <p>一键加载开源库 <code>requests</code>（36 个 Python 文件、817 个符号）。首次会下载嵌入模型并计算向量，大约 1–2 分钟。</p>
+            <button class="rp-btn rp-btn-primary" id="onboarding-demo">
+              <i class="ti ti-player-play"></i><span>加载示例项目 requests</span>
+            </button>
+          </div>
+          <div class="rp-onboarding-card">
+            <div class="rp-onboarding-icon"><i class="ti ti-folder-plus"></i></div>
+            <h3>导入我自己的项目</h3>
+            <p>支持 Python 仓库：本地文件夹路径或 Git 仓库 URL。代码、索引和向量都只保存在本机，不会上传。</p>
+            <button class="rp-btn rp-btn-soft" id="onboarding-import">
+              <i class="ti ti-folder-plus"></i><span>导入本地仓库 / Git URL</span>
+            </button>
+          </div>
+        </div>
+        <div class="rp-onboarding-features">
+          <div><i class="ti ti-message-2"></i><span><strong>带引用的代码问答</strong>混合检索 + 图感知重排，回答可溯源到文件和行号</span></div>
+          <div><i class="ti ti-route"></i><span><strong>学习路径</strong>沿调用图给出从入口到目标实现的阅读顺序</span></div>
+          <div><i class="ti ti-shield-check"></i><span><strong>影响分析</strong>修改前看清会波及哪些调用方、模块与测试</span></div>
+        </div>
+        <div class="rp-onboarding-note">
+          <i class="ti ti-info-circle"></i>
+          <span>未配置 LLM 也能使用（问答返回检索摘要）；在 <code>.env</code> 中填入任意 OpenAI 兼容 Key 可解锁完整问答。</span>
+        </div>
+      </section>
+
+      <!-- ============ Overview ============ -->
+      <section class="rp-view active" id="view-overview">
+        <div class="rp-hero">
+          <div class="rp-hero-top">
+            <div>
+              <div class="rp-eyebrow">PROJECT OVERVIEW</div>
+              <h2 class="rp-hero-title" id="ov-name">—</h2>
+              <div class="rp-hero-sub" id="ov-sub">—</div>
+            </div>
+            <div class="rp-hero-actions">
+              <button class="rp-btn rp-btn-primary" data-goto="ask"><i class="ti ti-message-2"></i>开始提问</button>
+              <button class="rp-btn rp-btn-soft" data-goto="graph"><i class="ti ti-topology-star-3"></i>查看图谱</button>
+            </div>
+          </div>
+          <div class="rp-stats-grid" id="ov-stats"></div>
+        </div>
+
+        <div class="rp-quickstart" id="ov-quickstart">
+          <div class="rp-quickstart-head">
+            <div class="rp-quickstart-title">第一次用？从这三个任务开始</div>
+            <div class="rp-quickstart-sub">点一下就会带入示例并直接运行</div>
+          </div>
+          <div class="rp-quick-grid">
+            <button class="rp-quick-card" id="quick-ask" type="button">
+              <div class="rp-quick-icon rp-tint-blue"><i class="ti ti-message-2"></i></div>
+              <div class="rp-quick-body">
+                <div class="rp-quick-title">找功能：这个功能在哪实现？</div>
+                <div class="rp-quick-desc" id="quick-ask-desc">加载示例问题…</div>
+              </div>
+              <i class="ti ti-arrow-right rp-quick-arrow"></i>
+            </button>
+            <button class="rp-quick-card" id="quick-path" type="button">
+              <div class="rp-quick-icon rp-tint-teal"><i class="ti ti-route"></i></div>
+              <div class="rp-quick-body">
+                <div class="rp-quick-title">读流程：帮我排一条阅读顺序</div>
+                <div class="rp-quick-desc" id="quick-path-desc">加载示例问题…</div>
+              </div>
+              <i class="ti ti-arrow-right rp-quick-arrow"></i>
+            </button>
+            <button class="rp-quick-card" id="quick-impact" type="button">
+              <div class="rp-quick-icon rp-tint-amber"><i class="ti ti-shield-check"></i></div>
+              <div class="rp-quick-body">
+                <div class="rp-quick-title">查影响：改这个函数会牵连谁？</div>
+                <div class="rp-quick-desc" id="quick-impact-desc">加载示例问题…</div>
+              </div>
+              <i class="ti ti-arrow-right rp-quick-arrow"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="rp-grid">
+          <div class="rp-col-7">
+            <div class="rp-card h-100">
+              <div class="rp-card-head">
+                <div>
+                  <h3 class="rp-card-title">程序入口</h3>
+                  <div class="rp-card-sub">从这些位置开始追踪执行流程</div>
+                </div>
+                <span class="rp-count" id="ov-entry-count"></span>
+              </div>
+              <div class="rp-table-scroll">
+                <table class="rp-table">
+                  <thead><tr><th>符号</th><th>入口依据</th><th>位置</th></tr></thead>
+                  <tbody id="ov-entry-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="rp-col-5">
+            <div class="rp-card h-100">
+              <div class="rp-card-head">
+                <div>
+                  <h3 class="rp-card-title">核心模块</h3>
+                  <div class="rp-card-sub">按被依赖 × 2 + 向外依赖排序</div>
+                </div>
+              </div>
+              <div class="rp-table-scroll">
+                <table class="rp-table">
+                  <thead><tr><th>模块</th><th class="num">被依赖</th><th class="num">依赖</th><th class="num">符号</th></tr></thead>
+                  <tbody id="ov-modules-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="rp-col-7">
+            <div class="rp-card">
+              <div class="rp-card-head">
+                <div>
+                  <h3 class="rp-card-title">高频被调用符号</h3>
+                  <div class="rp-card-sub">被调用方（fan-in）越高，越接近项目核心逻辑</div>
+                </div>
+              </div>
+              <div class="rp-table-scroll">
+                <table class="rp-table">
+                  <thead><tr><th>符号</th><th>类型</th><th class="num">被调用</th><th class="num">调用</th><th>位置</th></tr></thead>
+                  <tbody id="ov-symbols-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="rp-col-5">
+            <div class="rp-card">
+              <div class="rp-card-head">
+                <div>
+                  <h3 class="rp-card-title">索引健康</h3>
+                  <div class="rp-card-sub">解析与依赖检查结果</div>
+                </div>
+              </div>
+              <div class="rp-health" id="ov-health"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Ask ============ -->
+      <section class="rp-view" id="view-ask">
+        <div class="rp-grid rp-ask-grid">
+          <div class="rp-col-ask-chat">
+            <div class="rp-card rp-chat-card">
+              <div class="rp-card-head">
+                <div>
+                  <h3 class="rp-card-title">代码问答</h3>
+                  <div class="rp-card-sub">混合检索 + 图感知重排，回答附带原文引用</div>
+                </div>
+                <button class="rp-btn rp-btn-ghost rp-btn-sm" id="ask-clear"><i class="ti ti-eraser"></i>清空对话</button>
+              </div>
+              <div class="rp-ask-tips">
+                <i class="ti ti-bulb"></i>
+                <span>这样问更容易命中：<b>「X 在哪里实现？」「X 是怎么工作的？」「谁调用了 X？」</b></span>
+              </div>
+              <div class="rp-chat" id="ask-thread">
+                <div class="rp-empty" id="ask-empty">
+                  <div class="rp-empty-icon"><i class="ti ti-message-2"></i></div>
+                  <div class="rp-empty-title">想问这个仓库的什么？</div>
+                  <div class="rp-empty-sub">试试下面这些问题，或者直接输入你的疑问</div>
+                  <div class="rp-chips" id="ask-samples"></div>
+                </div>
+              </div>
+              <div class="rp-composer">
+                <textarea id="ask-input" class="rp-textarea" rows="1" placeholder="输入问题，Enter 发送，Shift + Enter 换行"></textarea>
+                <button id="ask-send" class="rp-btn rp-btn-primary rp-send-btn">
+                  <i class="ti ti-send"></i><span>提问</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="rp-col-ask-evidence">
+            <div class="rp-evidence" id="evidence-panel">
+              <div class="rp-evidence-placeholder">
+                <i class="ti ti-list-search"></i>
+                <p>检索证据会显示在这里</p>
+                <span>包含得分拆解、命中理由与代码定位</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Graph ============ -->
+      <section class="rp-view" id="view-graph">
+        <div class="rp-card rp-graph-toolbar-card">
+          <div class="rp-graph-toolbar">
+            <div class="rp-segment" id="graph-kind">
+              <button class="active" data-kind="module">模块依赖</button>
+              <button data-kind="call">调用关系</button>
+            </div>
+            <div class="rp-focus-field">
+              <i class="ti ti-target"></i>
+              <input id="graph-focus" class="rp-input" list="graph-focus-list" placeholder="聚焦节点（留空查看全局）" autocomplete="off">
+              <datalist id="graph-focus-list"></datalist>
+            </div>
+            <label class="rp-inline-field">
+              <span>深度</span>
+              <select id="graph-depth" class="rp-select">
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+              </select>
+            </label>
+            <button class="rp-btn rp-btn-primary rp-btn-sm" id="graph-apply"><i class="ti ti-player-play"></i>应用</button>
+            <button class="rp-btn rp-btn-ghost rp-btn-sm" id="graph-reset"><i class="ti ti-refresh"></i>重置</button>
+            <div class="rp-legend" id="graph-legend"></div>
+          </div>
+        </div>
+        <div class="rp-grid rp-graph-grid">
+          <div class="rp-col-graph-canvas">
+            <div class="rp-card rp-graph-card">
+              <div class="rp-graph-meta-bar">
+                <span id="graph-meta">—</span>
+                <span class="rp-graph-tips"><i class="ti ti-info-circle"></i> 滚轮缩放 · 拖拽平移 · 拖节点调整 · 点击查看详情 · 双击聚焦</span>
+              </div>
+              <div class="rp-canvas-wrap">
+                <canvas id="graph-canvas"></canvas>
+                <div class="rp-canvas-empty" id="graph-empty" hidden>
+                  <i class="ti ti-topology-star-3"></i>
+                  <p>暂无可展示的节点</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rp-col-graph-panel">
+            <div class="rp-card rp-node-panel" id="node-panel">
+              <div class="rp-node-placeholder">
+                <i class="ti ti-point-filled"></i>
+                <p>点击图中节点</p>
+                <span>查看符号信息、调用关系与源码</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Learning Path ============ -->
+      <section class="rp-view" id="view-path">
+        <div class="rp-card rp-path-form-card">
+          <div class="rp-path-form">
+            <div class="rp-field rp-field-grow">
+              <label class="rp-label" for="path-goal">你想理解什么功能？</label>
+              <input id="path-goal" class="rp-input" placeholder="例如：requests.get 发出请求后，是如何经过 Session 和 HTTPAdapter 的？">
+            </div>
+            <div class="rp-field rp-field-mid">
+              <label class="rp-label" for="path-target">目标符号（可选，不懂就留空）</label>
+              <input id="path-target" class="rp-input" list="symbol-datalist" placeholder="留空自动识别，如 Session.request" autocomplete="off">
+            </div>
+            <button class="rp-btn rp-btn-primary rp-path-go" id="path-go">
+              <i class="ti ti-route"></i><span>生成路径</span>
+            </button>
+          </div>
+          <div class="rp-chips rp-chips-inline" id="path-samples"></div>
+          <div class="rp-hint rp-path-hint"><i class="ti ti-info-circle"></i> 用一句话描述你想理解的功能即可；生成结果是从入口到目标实现的阅读顺序，每一步都能点开源码。</div>
+          <datalist id="symbol-datalist"></datalist>
+        </div>
+        <div id="path-result">
+          <div class="rp-placeholder-card">
+            <i class="ti ti-route"></i>
+            <p>输入学习目标，生成一条从入口到目标实现的阅读路线</p>
+            <span>路径来自真实调用图；LLM 只负责为每一步补充阅读要点与自检问题。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Impact ============ -->
+      <section class="rp-view" id="view-impact">
+        <div class="rp-card rp-impact-form-card">
+          <div class="rp-impact-form">
+            <div class="rp-field rp-field-grow">
+              <label class="rp-label" for="impact-symbol">要修改的函数 / 类 / 模块</label>
+              <div class="rp-search-wrap">
+                <i class="ti ti-search"></i>
+                <input id="impact-symbol" class="rp-input rp-input-search" placeholder="输入名字搜索，例如 Session.send 或 requests.utils" autocomplete="off">
+                <div class="rp-suggest" id="impact-suggest" hidden></div>
+              </div>
+            </div>
+            <button class="rp-btn rp-btn-primary rp-impact-go" id="impact-go">
+              <i class="ti ti-shield-check"></i><span>分析影响</span>
+            </button>
+          </div>
+          <div class="rp-hint">
+            <i class="ti ti-info-circle"></i>
+            看看修改它会波及哪些调用方、模块、测试和入口点。不知道选什么？点下面的例子试试。
+          </div>
+          <div class="rp-chips rp-chips-inline" id="impact-samples"></div>
+        </div>
+        <div id="impact-result">
+          <div class="rp-placeholder-card">
+            <i class="ti ti-shield-check"></i>
+            <p>选择一个符号，看看改动它会波及哪些地方</p>
+            <span>分析结果包括风险等级、直接/间接调用方、受影响模块、测试文件与入口点。</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rp-footer">
+      <span>RepoPilot <span class="rp-footer-dot">·</span> 本地代码理解助手</span>
+      <span class="rp-footer-right">AST 解析 <span class="rp-footer-dot">·</span> 混合检索 <span class="rp-footer-dot">·</span> 调用图分析</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ================= Code Modal ================= -->
+<div class="rp-modal" id="code-modal" hidden>
+  <div class="rp-modal-backdrop" data-close="code-modal"></div>
+  <div class="rp-modal-dialog rp-modal-code-dialog">
+    <div class="rp-modal-head">
+      <div class="rp-modal-head-main">
+        <div class="rp-modal-badges" id="code-modal-badges"></div>
+        <h3 class="rp-modal-title" id="code-modal-title">—</h3>
+        <div class="rp-modal-sub" id="code-modal-sub">—</div>
+      </div>
+      <button class="rp-icon-btn" data-close="code-modal" aria-label="关闭"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="rp-modal-body rp-code-body">
+      <pre class="rp-code-block"><code id="code-modal-code"></code></pre>
+    </div>
+    <div class="rp-modal-foot">
+      <span class="rp-modal-foot-note" id="code-modal-note"></span>
+      <button class="rp-btn rp-btn-ghost rp-btn-sm" data-close="code-modal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Ingest Modal ================= -->
+<div class="rp-modal" id="ingest-modal" hidden>
+  <div class="rp-modal-backdrop" data-close="ingest-modal"></div>
+  <div class="rp-modal-dialog">
+    <div class="rp-modal-head">
+      <div class="rp-modal-head-main">
+        <h3 class="rp-modal-title">导入新项目</h3>
+        <div class="rp-modal-sub">解析 Python 代码、文档，并构建调用图与向量索引</div>
+      </div>
+      <button class="rp-icon-btn" data-close="ingest-modal" aria-label="关闭"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="rp-modal-body">
+      <div class="rp-form-block">
+        <label class="rp-label" for="ingest-path">本地仓库路径</label>
+        <input id="ingest-path" class="rp-input" placeholder="例如 D:\Code\my-project 或 sample_repo/requests">
+      </div>
+      <div class="rp-form-or"><span>或</span></div>
+      <div class="rp-form-block">
+        <label class="rp-label" for="ingest-url">Git 仓库 URL</label>
+        <input id="ingest-url" class="rp-input" placeholder="https://github.com/owner/repo.git">
+      </div>
+      <div class="rp-form-block">
+        <label class="rp-label" for="ingest-name">项目名称（可选）</label>
+        <input id="ingest-name" class="rp-input" placeholder="默认使用目录名或仓库名">
+      </div>
+      <div class="rp-form-checks">
+        <label class="rp-check"><input type="checkbox" id="ingest-tests" checked><span>包含测试文件（用于影响分析）</span></label>
+        <label class="rp-check"><input type="checkbox" id="ingest-embed" checked><span>计算向量索引（首次约需 1 分钟）</span></label>
+      </div>
+      <div class="rp-ingest-progress" id="ingest-progress" hidden>
+        <span class="rp-spinner"></span>
+        <span id="ingest-progress-text">正在解析仓库并计算向量，请稍候…</span>
+      </div>
+      <div class="rp-ingest-tip"><i class="ti ti-info-circle"></i> 首次索引会在需要时自动下载嵌入模型（约 470MB），之后可完全离线使用。</div>
+    </div>
+    <div class="rp-modal-foot">
+      <button class="rp-btn rp-btn-ghost rp-btn-sm" data-close="ingest-modal">取消</button>
+      <button class="rp-btn rp-btn-primary rp-btn-sm" id="ingest-submit"><i class="ti ti-folder-plus"></i>开始索引</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Help Modal ================= -->
+<div class="rp-modal" id="help-modal" hidden>
+  <div class="rp-modal-backdrop" data-close="help-modal"></div>
+  <div class="rp-modal-dialog rp-modal-help-dialog">
+    <div class="rp-modal-head">
+      <div class="rp-modal-head-main">
+        <div class="rp-modal-badges"><span class="rp-kind rp-k-function">新手指南</span></div>
+        <h3 class="rp-modal-title">30 秒上手 RepoPilot</h3>
+        <div class="rp-modal-sub">不知道从哪开始？跟着下面 3 步走就行</div>
+      </div>
+      <button class="rp-icon-btn" data-close="help-modal" aria-label="关闭"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="rp-modal-body rp-help-body">
+      <div class="rp-help-steps">
+        <div class="rp-help-step">
+          <span class="rp-help-num">1</span>
+          <div><strong>先选一个项目</strong><p>左侧「当前项目」选择已索引的仓库；想换项目就点「导入新项目」，填本地路径或 Git 地址，等待索引完成。目前支持 Python 仓库。</p></div>
+        </div>
+        <div class="rp-help-step">
+          <span class="rp-help-num">2</span>
+          <div><strong>用三个任务体验核心功能</strong><p>回到「项目概览」，点「第一次用？」里的任意卡片，会自动带入示例并直接运行；也可以进入下面四个页面自由探索。</p></div>
+        </div>
+        <div class="rp-help-step">
+          <span class="rp-help-num">3</span>
+          <div><strong>换成你自己的仓库</strong><p>导入自己的项目后，从你熟悉的函数开始提问，再看图谱和影响分析。改代码后重新导入同一目录即可更新索引。</p></div>
+        </div>
+      </div>
+      <div class="rp-help-grid">
+        <div class="rp-help-tile"><i class="ti ti-message-2"></i><div><strong>智能问答</strong><p>问「某个功能在哪实现 / 怎么工作 / 谁调用」；回答里的 [1] [2] 可以点开看对应源码，右侧会显示为什么检索到它。</p></div></div>
+        <div class="rp-help-tile"><i class="ti ti-route"></i><div><strong>学习路径</strong><p>输入「我想理解什么」，系统沿调用关系给出从入口到目标实现的阅读顺序，并配上每一步的自检问题。</p></div></div>
+        <div class="rp-help-tile"><i class="ti ti-shield-check"></i><div><strong>影响分析</strong><p>改代码前先搜一下要改的函数或类，看看会影响哪些调用方、模块、测试和入口点，以及风险等级。</p></div></div>
+        <div class="rp-help-tile"><i class="ti ti-topology-star-3"></i><div><strong>代码图谱</strong><p>圆点代表模块或函数，箭头表示依赖或调用关系。圆点越大，关联的代码越多；点一下节点看详情。</p></div></div>
+      </div>
+      <div class="rp-help-faq">
+        <div class="rp-faq-item"><span>为什么回答有时是「检索摘要」？</span><p>没有配置 LLM 时会直接列出检索到的代码位置。在项目根目录把 <code>.env.example</code> 复制为 <code>.env</code>，填入任意 OpenAI 兼容 Key 就能获得自然语言回答（可选，不配也能用）。</p></div>
+        <div class="rp-faq-item"><span>第一次提问为什么等了十几秒？</span><p>第一次需要加载本地嵌入模型（约 15–20 秒），之后提问只需几秒。首次索引项目时还会自动下载约 470MB 的模型。</p></div>
+        <div class="rp-faq-item"><span>检索证据里的「BM25 / 向量 / Rerank」是什么？</span><p>它们是三种给结果打分的方式：关键词匹配、语义相似、以及结合调用关系的重排。平时只需要看排序和「已引用」标记，不必深究细节。</p></div>
+        <div class="rp-faq-item"><span>支持哪些语言的项目？</span><p>目前主要解析 Python 仓库；Markdown / RST 文档也会作为问答与学习路径的背景材料。</p></div>
+      </div>
+      <div class="rp-help-footer-tip"><i class="ti ti-bulb"></i> 随时可以点击左侧「使用帮助」再次打开本指南。</div>
+    </div>
+    <div class="rp-modal-foot">
+      <span class="rp-modal-foot-note">本地运行 · 代码不上传</span>
+      <button class="rp-btn rp-btn-primary rp-btn-sm" data-close="help-modal">知道了，开始使用</button>
+    </div>
+  </div>
+</div>
+
+<div class="rp-toasts" id="toast-wrap"></div>
+
+<script src="/static/vendor/marked.min.js"></script>
+<script src="/static/vendor/purify.min.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
