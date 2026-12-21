@@ -5,7 +5,7 @@ import json
 import time
 from pathlib import Path
 
-from repopilot.store import ProjectIndex
+from codeatlas.store import ProjectIndex
 
 MODES = [
     ("bm25", "BM25（仅关键词）"),
@@ -27,7 +27,7 @@ def _load_or_build_expansions(questions: list[dict], cache_path: Path) -> dict:
     for q in questions:
         if q["id"] in cache and cache[q["id"]].get("keywords") is not None:
             continue
-        from repopilot.qa import expand_query
+        from codeatlas.qa import expand_query
         e = expand_query(q["question"], None, use_llm=True)
         cache[q["id"]] = {
             "rewritten_query": e.get("rewritten_query", q["question"]),
@@ -157,7 +157,7 @@ def run_eval(project: str = "requests", dataset_path: str | None = None,
         run_meta["modes"][mode] = res
 
     lines: list[str] = []
-    lines.append(f"# RepoPilot 检索消融评测报告 — {run_meta['project_name']}")
+    lines.append(f"# CodeAtlas 检索消融评测报告 — {run_meta['project_name']}")
     lines.append("")
     lines.append(f"- 生成时间：{run_meta['time']}")
     lines.append(f"- 项目索引：{run_meta['stats'].get('chunks')} 个分块（代码 {run_meta['stats'].get('code_chunks')}，文档 {run_meta['stats'].get('doc_chunks')}），"

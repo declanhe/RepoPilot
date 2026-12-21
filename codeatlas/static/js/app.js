@@ -1,4 +1,4 @@
-/* RepoPilot 前端逻辑 —— 无框架、无构建步骤 */
+/* CodeAtlas 前端逻辑 —— 无框架、无构建步骤 */
 (function () {
   "use strict";
 
@@ -8,7 +8,7 @@
   const VIEW_META = {
     overview: { label: "项目概览" },
     ask: { label: "智能问答" },
-    graph: { label: "代码图谱" },
+    graph: { label: "架构分析" },
     path: { label: "学习路径" },
     impact: { label: "影响分析" },
   };
@@ -272,7 +272,7 @@
       sel.appendChild(o);
     });
     let saved = null;
-    try { saved = localStorage.getItem("repopilot.project"); } catch (e) { /* ignore */ }
+    try { saved = localStorage.getItem("codeatlas.project"); } catch (e) { /* ignore */ }
     let pick = state.projectId;
     if (!pick || !state.projects.some((p) => p.id === pick)) {
       pick = (saved && state.projects.some((p) => p.id === saved)) ? saved : state.projects[0].id;
@@ -284,7 +284,7 @@
 
   async function selectProject(id) {
     state.projectId = id;
-    try { localStorage.setItem("repopilot.project", id); } catch (e) { /* ignore */ }
+    try { localStorage.setItem("codeatlas.project", id); } catch (e) { /* ignore */ }
     const sel = $("#project-select");
     if (sel) sel.value = id;
     resetProjectState();
@@ -292,6 +292,7 @@
       const summary = await api(`/api/projects/${encodeURIComponent(id)}/summary`);
       state.summary = summary;
       renderOverview();
+      renderArchitecture();
       renderAskSamples();
       renderPathSamples();
       renderImpactSamples();
@@ -305,8 +306,8 @@
 
   function maybeShowHelp() {
     try {
-      if (localStorage.getItem("repopilot.helpSeen") === "1") return;
-      localStorage.setItem("repopilot.helpSeen", "1");
+      if (localStorage.getItem("codeatlas.helpSeen") === "1") return;
+      localStorage.setItem("codeatlas.helpSeen", "1");
     } catch (e) {
       return;
     }
@@ -333,6 +334,8 @@
     if (pr) pr.innerHTML = pathPlaceholderHTML;
     const ir = $("#impact-result");
     if (ir) ir.innerHTML = impactPlaceholderHTML;
+    const arch = $("#arch-overview");
+    if (arch) arch.innerHTML = "";
     const impIn = $("#impact-symbol");
     if (impIn) impIn.value = "";
     hideSuggest();
@@ -363,12 +366,12 @@
     const meta = VIEW_META[state.view] || VIEW_META.overview;
     const p = state.summary && state.summary.project;
     $("#top-crumb").textContent = p ? `工作台 / ${meta.label}` : "工作台 / 开始使用";
-    $("#top-title").textContent = p ? p.name : "RepoPilot";
+    $("#top-title").textContent = p ? p.name : "CodeAtlas";
     const st = state.summary && state.summary.stats;
     $("#top-project-chip").innerHTML = st
       ? `<i class="ti ti-database"></i><span>${st.chunks} 分块 · ${st.symbols} 符号</span>`
       : '<i class="ti ti-database"></i><span>—</span>';
-    document.title = p ? `${p.name} · ${meta.label} · RepoPilot` : "RepoPilot · 开源项目智能导览";
+    document.title = p ? `${p.name} · ${meta.label} · CodeAtlas` : "CodeAtlas · 开源项目智能导览";
   }
 
   // ------------------------------------------------------------------ events
@@ -741,6 +744,54 @@
     )).join("");
   }
 
+  // ------------------------------------------------------------------ architecture
+  function renderArchitecture() {
+    const s = state.summary;
+    const box = $("#arch-overview");
+    if (!s || !box) return;
+    const arch = s.architecture || {};
+    const tech = s.tech_stack || [];
+    const techHtml = tech.length
+      ? tech.map((t) => (
+        `<div class="rp-tech-item" title="${esc(t.description || "")}">
+          <div class="rp-tech-main">
+            <span class="rp-tech-name">${esc(t.name)}</span>
+            <span class="rp-tech-cat">${esc(t.category)}</span>
+          </div>
+          <div class="rp-tech-meta">${esc(t.description || "第三方库")} · ${t.modules} 个模块引用</div>
+        </div>`
+      )).join("")
+      : '<div class="rp-arch-empty">没有识别到第三方依赖（项目可能只用了 Python 标准库）</div>';
+    const groups = (arch.groups || []).map((g) => (
+      `<span class="rp-group-chip"><strong>${esc(g.name)}</strong>${g.modules} 个模块 · ${g.symbols} 个符号</span>`
+    )).join("");
+    box.innerHTML = `<div class="rp-arch-grid">
+      <div class="rp-card rp-arch-card rp-arch-tech">
+        <div class="rp-card-head">
+          <div><h3 class="rp-card-title">技术栈</h3><div class="rp-card-sub">根据代码 import 自动识别（已排除 Python 标准库）</div></div>
+          <span class="rp-count">${tech.length} 项</span>
+        </div>
+        <div class="rp-arch-body"><div class="rp-tech-list">${techHtml}</div></div>
+      </div>
+      <div class="rp-card rp-arch-card">
+        <div class="rp-card-head">
+          <div><h3 class="rp-card-title">项目结构</h3><div class="rp-card-sub">先看全局，再在下方图中查看模块依赖与调用关系</div></div>
+        </div>
+        <div class="rp-arch-body">
+          <div class="rp-arch-facts">
+            <div><span>主要语言</span><strong>${esc(arch.language || "Python")}</strong></div>
+            <div><span>目录布局</span><strong>${esc(arch.layout || "—")}</strong></div>
+            <div><span>源码模块</span><strong>${arch.source_modules != null ? arch.source_modules : "—"}</strong></div>
+            <div><span>测试模块</span><strong>${arch.test_modules != null ? arch.test_modules : 0}</strong></div>
+            <div><span>文档文件</span><strong>${arch.docs_files != null ? arch.docs_files : 0}</strong></div>
+            <div><span>入口点</span><strong>${(s.entry_points || []).length}</strong></div>
+          </div>
+          ${groups ? `<div class="rp-arch-group-title">顶层目录</div><div class="rp-group-row">${groups}</div>` : ""}
+        </div>
+      </div>
+    </div>`;
+  }
+
   // ------------------------------------------------------------------ ask
   function renderAskSamples() {
     const s = state.summary;
@@ -783,10 +834,62 @@
     scrollChat();
   }
 
+  function provenanceBlock(res) {
+    const p = res.provenance;
+    if (!p || !p.primary) return "";
+    const prim = p.primary;
+    const hasSymbol = !!prim.symbol_id;
+    const loc = `${prim.path}:${prim.start_line}-${prim.end_line}`;
+    const openAttrs = `data-open-chunk="${esc(hasSymbol ? prim.symbol_id : prim.chunk_id)}" data-hl-start="${prim.start_line}" data-hl-end="${prim.end_line}"`;
+    const chain = p.chain || [];
+    let chainHtml = "";
+    if (chain.length) {
+      chainHtml = `<div class="rp-prov-row"><span class="rp-prov-label">调用链</span><div class="rp-prov-chips rp-prov-chain">${chain.map((c, i) => (
+        `${i ? '<i class="ti ti-arrow-right rp-chain-arrow"></i>' : ""}` +
+        `<button class="rp-chain-node ${esc(c.role || "path")}" data-open-chunk="${esc(c.symbol_id)}" data-hl-start="${c.start_line}" data-hl-end="${c.end_line}" title="${esc(c.path)}:${c.start_line}">${esc(c.title)}</button>`
+      )).join("")}</div></div>`;
+    }
+    const chips = (label, arr) => {
+      if (!arr || !arr.length) return "";
+      return `<div class="rp-prov-row"><span class="rp-prov-label">${esc(label)}</span><div class="rp-prov-chips">${arr.map((c) => (
+        `<button class="rp-prov-chip" data-open-chunk="${esc(c.symbol_id)}" data-hl-start="${c.start_line}" data-hl-end="${c.end_line}" title="${esc(c.path)}:${c.start_line}">${esc(c.title)}</button>`
+      )).join("")}</div></div>`;
+    };
+    const why = (p.why || []).map((w) => `<span class="rp-why-tag"><i class="ti ti-check"></i>${esc(w)}</span>`).join("");
+    let codeHtml = "";
+    const src = (prim.source || "").trim();
+    if (src && prim.kind !== "doc") {
+      const all = src.split("\n");
+      const shown = all.slice(0, 14);
+      const hl = highlightPyLines(shown.join("\n"));
+      const codeLines = hl.map((line, idx) => (
+        `<span class="rp-prov-line"><span class="rp-prov-ln">${prim.start_line + idx}</span><span class="rp-prov-lc">${line || " "}</span></span>`
+      )).join("\n");
+      codeHtml = `<div class="rp-prov-code">
+        <div class="rp-prov-code-head"><span><i class="ti ti-code"></i> 代码片段</span><span>${esc(prim.path)}:${prim.start_line}–${prim.start_line + shown.length - 1}${all.length > shown.length ? "（节选）" : ""}</span></div>
+        <pre><code>${codeLines}</code></pre>
+      </div>`;
+    }
+    return `<div class="rp-prov">
+      <div class="rp-prov-head">
+        <div class="rp-prov-title"><i class="ti ti-git-branch"></i>代码溯源</div>
+        <button class="rp-prov-loc" ${openAttrs} title="点击查看完整源码"><i class="ti ti-file-code"></i>${esc(loc)}</button>
+      </div>
+      <div class="rp-prov-symbol">${kindBadge(prim.kind)}<span class="rp-prov-name">${esc(prim.title)}</span></div>
+      ${prim.signature ? `<div class="rp-prov-sig">${esc(prim.signature)}</div>` : ""}
+      ${prim.docstring ? `<div class="rp-prov-doc">${esc(prim.docstring.split("\n")[0].slice(0, 160))}</div>` : ""}
+      ${chainHtml}
+      ${chips("内部调用", p.callees)}
+      ${chips("被谁调用", p.callers)}
+      ${why ? `<div class="rp-prov-row"><span class="rp-prov-label">为什么相关</span><div class="rp-prov-why">${why}</div></div>` : ""}
+      ${codeHtml}
+    </div>`;
+  }
+
   function appendAssistantMsg(res) {
     const el = document.createElement("div");
     el.className = "rp-msg rp-msg-assistant";
-    el.innerHTML = `<div class="rp-avatar">RP</div><div class="rp-bubble"><div class="rp-md"></div><div class="rp-msg-meta"></div></div>`;
+    el.innerHTML = `<div class="rp-avatar">CA</div><div class="rp-bubble"><div class="rp-md"></div><div class="rp-msg-meta"></div></div>`;
     const bubble = el.querySelector(".rp-bubble");
     const md = el.querySelector(".rp-md");
     if (res.mode !== "llm") {
@@ -804,6 +907,10 @@
     linkifyCitations(md, (res.citations || []).length);
 
     const meta = el.querySelector(".rp-msg-meta");
+    if (res.provenance) {
+      const provHtml = provenanceBlock(res);
+      if (provHtml) meta.insertAdjacentHTML("beforebegin", provHtml);
+    }
     const modeLabel = res.mode === "llm" ? "LLM 生成" : "检索摘要";
     const kw = (res.query && res.query.keywords || []).slice(0, 4);
     const parts = [];
@@ -829,7 +936,7 @@
     hideAskEmpty();
     const el = document.createElement("div");
     el.className = "rp-msg rp-msg-assistant is-error";
-    el.innerHTML = `<div class="rp-avatar">RP</div><div class="rp-bubble"><strong>请求失败</strong><div style="margin-top:4px">${esc(message)}</div></div>`;
+    el.innerHTML = `<div class="rp-avatar">CA</div><div class="rp-bubble"><strong>请求失败</strong><div style="margin-top:4px">${esc(message)}</div></div>`;
     $("#ask-thread").appendChild(el);
     scrollChat();
   }
@@ -890,7 +997,7 @@
 
     const thinking = document.createElement("div");
     thinking.className = "rp-msg rp-msg-assistant";
-    thinking.innerHTML = `<div class="rp-avatar">RP</div><div class="rp-bubble"><div class="rp-thinking"><span class="rp-spinner"></span><span>正在检索代码与图上下文，并生成回答…</span></div></div>`;
+    thinking.innerHTML = `<div class="rp-avatar">CA</div><div class="rp-bubble"><div class="rp-thinking"><span class="rp-spinner"></span><span>正在检索代码与图上下文，并生成回答…</span></div></div>`;
     $("#ask-thread").appendChild(thinking);
     scrollChat();
 

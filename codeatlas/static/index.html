@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RepoPilot · 开源项目智能导览</title>
+  <title>CodeAtlas · AI-powered Codebase Intelligence</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link rel="stylesheet" href="/static/vendor/tabler.min.css">
   <link rel="stylesheet" href="/static/vendor/tabler-icons.min.css">
@@ -14,10 +14,10 @@
   <!-- ================= Sidebar ================= -->
   <aside class="rp-sidebar" id="rp-sidebar">
     <a class="rp-brand" href="#overview" data-goto="overview">
-      <span class="rp-brand-mark">RP</span>
+      <span class="rp-brand-mark">CA</span>
       <span class="rp-brand-text">
-        <strong>RepoPilot</strong>
-        <small>开源项目导览</small>
+        <strong>CodeAtlas</strong>
+        <small>AI 代码库导览</small>
       </span>
     </a>
 
@@ -30,7 +30,7 @@
         <i class="ti ti-message-2"></i><span>智能问答</span>
       </a>
       <a class="rp-nav-item" data-view="graph" href="#graph">
-        <i class="ti ti-topology-star-3"></i><span>代码图谱</span>
+        <i class="ti ti-topology-star-3"></i><span>架构分析</span>
       </a>
       <a class="rp-nav-item" data-view="path" href="#path">
         <i class="ti ti-route"></i><span>学习路径</span>
@@ -80,8 +80,8 @@
       <section class="rp-onboarding" id="rp-onboarding" hidden>
         <div class="rp-onboarding-head">
           <div class="rp-eyebrow">GET STARTED</div>
-          <h2>先让 RepoPilot 读一遍代码</h2>
-          <p>导入一个 Python 仓库后，可以问「某个功能在哪实现」、生成学习路径、查看调用图谱，并在改代码前评估影响范围。</p>
+          <h2>先让 CodeAtlas 读一遍代码</h2>
+          <p>导入一个 Python 仓库后，可以问「某个功能在哪实现」、查看回答的代码溯源、分析项目架构，并在改代码前评估影响范围。</p>
         </div>
         <div class="rp-onboarding-grid">
           <div class="rp-onboarding-card rp-onboarding-primary">
@@ -102,9 +102,9 @@
           </div>
         </div>
         <div class="rp-onboarding-features">
-          <div><i class="ti ti-message-2"></i><span><strong>带引用的代码问答</strong>混合检索 + 图感知重排，回答可溯源到文件和行号</span></div>
-          <div><i class="ti ti-route"></i><span><strong>学习路径</strong>沿调用图给出从入口到目标实现的阅读顺序</span></div>
-          <div><i class="ti ti-shield-check"></i><span><strong>影响分析</strong>修改前看清会波及哪些调用方、模块与测试</span></div>
+          <div><i class="ti ti-message-2"></i><span><strong>带溯源的代码问答</strong>回答附带文件路径、行号、核心函数、调用链与关联理由</span></div>
+          <div><i class="ti ti-topology-star-3"></i><span><strong>架构分析</strong>识别技术栈，查看模块结构、依赖关系与调用图</span></div>
+          <div><i class="ti ti-shield-check"></i><span><strong>学习路径与影响分析</strong>沿调用链读懂代码，改代码前看清会波及谁</span></div>
         </div>
         <div class="rp-onboarding-note">
           <i class="ti ti-info-circle"></i>
@@ -123,7 +123,7 @@
             </div>
             <div class="rp-hero-actions">
               <button class="rp-btn rp-btn-primary" data-goto="ask"><i class="ti ti-message-2"></i>开始提问</button>
-              <button class="rp-btn rp-btn-soft" data-goto="graph"><i class="ti ti-topology-star-3"></i>查看图谱</button>
+              <button class="rp-btn rp-btn-soft" data-goto="graph"><i class="ti ti-topology-star-3"></i>架构分析</button>
             </div>
           </div>
           <div class="rp-stats-grid" id="ov-stats"></div>
@@ -234,8 +234,8 @@
             <div class="rp-card rp-chat-card">
               <div class="rp-card-head">
                 <div>
-                  <h3 class="rp-card-title">代码问答</h3>
-                  <div class="rp-card-sub">混合检索 + 图感知重排，回答附带原文引用</div>
+                  <h3 class="rp-card-title">智能问答与代码溯源</h3>
+                  <div class="rp-card-sub">回答带引用，并在下方给出文件位置、核心函数、调用关系与关联理由</div>
                 </div>
                 <button class="rp-btn rp-btn-ghost rp-btn-sm" id="ask-clear"><i class="ti ti-eraser"></i>清空对话</button>
               </div>
@@ -273,6 +273,7 @@
 
       <!-- ============ Graph ============ -->
       <section class="rp-view" id="view-graph">
+        <div id="arch-overview"></div>
         <div class="rp-card rp-graph-toolbar-card">
           <div class="rp-graph-toolbar">
             <div class="rp-segment" id="graph-kind">
@@ -387,7 +388,7 @@
     </main>
 
     <footer class="rp-footer">
-      <span>RepoPilot <span class="rp-footer-dot">·</span> 本地代码理解助手</span>
+      <span>CodeAtlas <span class="rp-footer-dot">·</span> 本地代码理解助手</span>
       <span class="rp-footer-right">AST 解析 <span class="rp-footer-dot">·</span> 混合检索 <span class="rp-footer-dot">·</span> 调用图分析</span>
     </footer>
   </div>
@@ -464,7 +465,7 @@
     <div class="rp-modal-head">
       <div class="rp-modal-head-main">
         <div class="rp-modal-badges"><span class="rp-kind rp-k-function">新手指南</span></div>
-        <h3 class="rp-modal-title">30 秒上手 RepoPilot</h3>
+        <h3 class="rp-modal-title">30 秒上手 CodeAtlas</h3>
         <div class="rp-modal-sub">不知道从哪开始？跟着下面 3 步走就行</div>
       </div>
       <button class="rp-icon-btn" data-close="help-modal" aria-label="关闭"><i class="ti ti-x"></i></button>
@@ -481,14 +482,14 @@
         </div>
         <div class="rp-help-step">
           <span class="rp-help-num">3</span>
-          <div><strong>换成你自己的仓库</strong><p>导入自己的项目后，从你熟悉的函数开始提问，再看图谱和影响分析。改代码后重新导入同一目录即可更新索引。</p></div>
+          <div><strong>换成你自己的仓库</strong><p>导入自己的项目后，从你熟悉的函数开始提问，再看架构分析和影响分析。改代码后重新导入同一目录即可更新索引。</p></div>
         </div>
       </div>
       <div class="rp-help-grid">
-        <div class="rp-help-tile"><i class="ti ti-message-2"></i><div><strong>智能问答</strong><p>问「某个功能在哪实现 / 怎么工作 / 谁调用」；回答里的 [1] [2] 可以点开看对应源码，右侧会显示为什么检索到它。</p></div></div>
+        <div class="rp-help-tile"><i class="ti ti-message-2"></i><div><strong>智能问答与代码溯源</strong><p>问「某个功能在哪实现 / 怎么工作 / 谁调用」；回答下方会列出文件位置、核心函数、调用链和「为什么相关」，点任意位置看完整源码。</p></div></div>
         <div class="rp-help-tile"><i class="ti ti-route"></i><div><strong>学习路径</strong><p>输入「我想理解什么」，系统沿调用关系给出从入口到目标实现的阅读顺序，并配上每一步的自检问题。</p></div></div>
         <div class="rp-help-tile"><i class="ti ti-shield-check"></i><div><strong>影响分析</strong><p>改代码前先搜一下要改的函数或类，看看会影响哪些调用方、模块、测试和入口点，以及风险等级。</p></div></div>
-        <div class="rp-help-tile"><i class="ti ti-topology-star-3"></i><div><strong>代码图谱</strong><p>圆点代表模块或函数，箭头表示依赖或调用关系。圆点越大，关联的代码越多；点一下节点看详情。</p></div></div>
+        <div class="rp-help-tile"><i class="ti ti-topology-star-3"></i><div><strong>架构分析</strong><p>自动识别项目技术栈与目录结构，并用交互图展示模块依赖与函数调用关系；圆点越大，关联的代码越多。</p></div></div>
       </div>
       <div class="rp-help-faq">
         <div class="rp-faq-item"><span>为什么回答有时是「检索摘要」？</span><p>没有配置 LLM 时会直接列出检索到的代码位置。在项目根目录把 <code>.env.example</code> 复制为 <code>.env</code>，填入任意 OpenAI 兼容 Key 就能获得自然语言回答（可选，不配也能用）。</p></div>

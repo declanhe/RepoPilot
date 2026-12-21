@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: 有想让 RepoPilot 更好用的想法？欢迎提出来
+about: 有想让 CodeAtlas 更好用的想法？欢迎提出来
 title: "[Feature] "
 labels: enhancement
 assignees: ""

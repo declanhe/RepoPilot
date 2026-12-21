@@ -1,12 +1,12 @@
 # 参与贡献
 
-感谢愿意改进 RepoPilot！无论是修 bug、补文档、优化界面还是提建议都非常欢迎。
+感谢愿意改进 CodeAtlas！无论是修 bug、补文档、优化界面还是提建议都非常欢迎。
 
 ## 开发环境
 
 ```bash
-git clone https://github.com/declanhe/RepoPilot.git
-cd RepoPilot
+git clone https://github.com/declanhe/CodeAtlas.git
+cd CodeAtlas
 
 uv venv .venv --python 3.12          # 或者 python -m venv .venv
 uv pip install --python .venv/bin/python -r requirements.txt   # Windows 用 .venv\Scripts\python.exe
@@ -14,20 +14,20 @@ uv pip install --python .venv/bin/python -r requirements.txt   # Windows 用 .ve
 #   pip install fastapi "uvicorn[standard]" python-multipart python-dotenv httpx numpy pytest
 ```
 
-- 启动开发服务：`python -m repopilot serve --port 8765`
+- 启动开发服务：`python -m codeatlas serve --port 8765`
 - 运行测试：`python -m pytest tests/test_core.py -q`
-- 运行评测：`python -m repopilot eval`（需要先有已索引的 requests 项目）
+- 运行评测：`python -m codeatlas eval`（需要先有已索引的 requests 项目）
 
 ## 目录速览
 
 | 路径 | 作用 |
 | --- | --- |
-| `repopilot/ingest/` | 遍历仓库、AST 解析、模块/调用图构建、持久化 |
-| `repopilot/retrieval/` | 分词、BM25、向量、混合检索、GraphRerank |
-| `repopilot/analysis.py` | 概览、符号查找、影响分析、学习路径、图谱子图 |
-| `repopilot/qa.py` | 查询扩展与带引用问答 |
-| `repopilot/static/` | 前端页面（无构建步骤，直接改 `index.html` / `css/app.css` / `js/app.js`） |
-| `repopilot/bootstrap.py` | 嵌入模型下载、示例项目准备 |
+| `codeatlas/ingest/` | 遍历仓库、AST 解析、模块/调用图构建、持久化 |
+| `codeatlas/retrieval/` | 分词、BM25、向量、混合检索、GraphRerank |
+| `codeatlas/analysis.py` | 概览、符号查找、影响分析、学习路径、图谱子图 |
+| `codeatlas/qa.py` | 查询扩展与带引用问答 |
+| `codeatlas/static/` | 前端页面（无构建步骤，直接改 `index.html` / `css/app.css` / `js/app.js`） |
+| `codeatlas/bootstrap.py` | 嵌入模型下载、示例项目准备 |
 | `eval/` | 评测数据集与消融脚本 |
 | `tests/` | 单元与 API 测试（不依赖真实模型，运行很快） |
 

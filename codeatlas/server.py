@@ -92,7 +92,7 @@ def create_app() -> FastAPI:
         threading.Thread(target=_warm, daemon=True).start()
         yield
 
-    app = FastAPI(title="RepoPilot", version="1.0.0", docs_url="/api/docs", redoc_url=None,
+    app = FastAPI(title="CodeAtlas", version="1.0.0", docs_url="/api/docs", redoc_url=None,
                   lifespan=lifespan)
 
     # -- 静态页面 ------------------------------------------------------------

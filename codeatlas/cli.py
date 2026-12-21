@@ -1,4 +1,4 @@
-"""RepoPilot 命令行入口。"""
+"""CodeAtlas 命令行入口。"""
 from __future__ import annotations
 
 import argparse
@@ -30,7 +30,7 @@ def _resolve_symbol(idx, query: str) -> str:
 
 def cmd_serve(args):
     import uvicorn
-    uvicorn.run("repopilot.server:app", host=args.host, port=args.port, reload=False, log_level="info")
+    uvicorn.run("codeatlas.server:app", host=args.host, port=args.port, reload=False, log_level="info")
 
 
 def cmd_ingest(args):
@@ -156,7 +156,7 @@ def cmd_eval(args):
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="repopilot", description="RepoPilot — 开源项目智能导览系统")
+    p = argparse.ArgumentParser(prog="codeatlas", description="CodeAtlas — AI-powered Codebase Intelligence")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     s = sub.add_parser("serve", help="启动 Web UI 服务")

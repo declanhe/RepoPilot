@@ -1,4 +1,4 @@
-"""RepoPilot 核心测试：解析、调用图、模块依赖、检索、影响分析、学习路径与 API。"""
+"""CodeAtlas 核心测试：解析、调用图、模块依赖、检索、影响分析、学习路径与 API。"""
 from __future__ import annotations
 
 import json
@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from repopilot import analysis, qa  # noqa: E402
-from repopilot.ingest import ingest_repo  # noqa: E402
-from repopilot.retrieval.tokenizer import tokenize  # noqa: E402
-from repopilot.store import ProjectIndex  # noqa: E402
+from codeatlas import analysis, qa  # noqa: E402
+from codeatlas.ingest import ingest_repo  # noqa: E402
+from codeatlas.retrieval.tokenizer import tokenize  # noqa: E402
+from codeatlas.store import ProjectIndex  # noqa: E402
 
 FILES = {
     "pkg/__init__.py": '"""Fixture package."""\n\nfrom .core import Engine, run\n\n__all__ = ["Engine", "run"]\n',
@@ -290,24 +290,52 @@ class TestIngestAndGraph(FixtureMixin, unittest.TestCase):
         for sym in s["top_symbols"]:
             self.assertFalse(sym["file"].startswith("tests/"), "核心符号不应包含测试辅助函数")
 
+    def test_architecture_and_tech_stack(self):
+        s = analysis.summary(self.index)
+        arch = s["architecture"]
+        self.assertEqual(arch["language"], "Python")
+        self.assertGreaterEqual(arch["source_modules"], 2)
+        self.assertTrue(arch["has_tests"])
+        self.assertTrue(any(g["name"] == "pkg" for g in arch["groups"]))
+        tech_names = [t["name"] for t in s["tech_stack"]]
+        self.assertIn("click", tech_names)
+        self.assertEqual(
+            next(t for t in s["tech_stack"] if t["name"] == "click")["category"], "CLI 框架"
+        )
+
+    def test_call_chain_and_provenance(self):
+        idx = self.index
+        start_sid = self.sid("pkg.core.Engine.start")
+        chain = analysis.call_chain_from_entries(idx, start_sid)
+        self.assertGreaterEqual(len(chain), 2)
+        self.assertEqual(chain[0]["role"], "entry")
+        self.assertEqual(chain[-1]["symbol_id"], start_sid)
+        self.assertEqual(chain[-1]["role"], "target")
+        res = qa.answer(idx, "Engine 的 start 方法会调用哪些函数？", use_llm=False)
+        prov = res.get("provenance")
+        self.assertIsNotNone(prov)
+        self.assertTrue(prov["primary"]["path"])
+        self.assertTrue(prov["why"])
+        self.assertTrue(prov["primary"]["source"])
+
 
 class TestAPI(FixtureMixin, unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls._old_env = os.environ.get("REPOPILOT_DATA_DIR")
-        os.environ["REPOPILOT_DATA_DIR"] = str(cls.data_dir)
+        cls._old_env = os.environ.get("CODEATLAS_DATA_DIR")
+        os.environ["CODEATLAS_DATA_DIR"] = str(cls.data_dir)
         from fastapi.testclient import TestClient
-        import repopilot.server as server
+        import codeatlas.server as server
         server._index_cache.clear()
         cls.client = TestClient(server.app)
 
     @classmethod
     def tearDownClass(cls):
         if cls._old_env is None:
-            os.environ.pop("REPOPILOT_DATA_DIR", None)
+            os.environ.pop("CODEATLAS_DATA_DIR", None)
         else:
-            os.environ["REPOPILOT_DATA_DIR"] = cls._old_env
+            os.environ["CODEATLAS_DATA_DIR"] = cls._old_env
         super().tearDownClass()
 
     def test_health_projects_summary(self):
@@ -334,7 +362,7 @@ class TestAPI(FixtureMixin, unittest.TestCase):
         self.assertEqual(r.status_code, 404)
 
     def test_demo_existing_meta_fast_path(self):
-        from repopilot.bootstrap import ensure_demo_project
+        from codeatlas.bootstrap import ensure_demo_project
         with tempfile.TemporaryDirectory() as td:
             project_dir = Path(td) / "requests"
             project_dir.mkdir(parents=True)
@@ -345,7 +373,7 @@ class TestAPI(FixtureMixin, unittest.TestCase):
             self.assertEqual(got["embed_model"], "models/multilingual-e5-small")
 
     def test_portable_model_names(self):
-        from repopilot import config
+        from codeatlas import config
         self.assertEqual(config.model_storage_name(str(config.LOCAL_EMBED_DIR)), "models/multilingual-e5-small")
         resolved = config.resolve_embed_model("models/multilingual-e5-small")
         self.assertIn(resolved, (str(config.LOCAL_EMBED_DIR), "models/multilingual-e5-small"))
@@ -361,6 +389,9 @@ class TestAPI(FixtureMixin, unittest.TestCase):
         self.assertEqual(data["mode"], "extractive")
         self.assertTrue(data["citations"])
         self.assertEqual(data["citations"][0]["number"], 1)
+        prov = data.get("provenance")
+        self.assertTrue(prov and prov.get("primary"))
+        self.assertTrue(prov["primary"].get("path"))
 
     def test_impact_path_graph_chunk(self):
         c = self.client

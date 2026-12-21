@@ -225,6 +225,8 @@ def summary(index) -> dict:
         {"size": len(c), "symbols": [index.title_of(sid) for sid in c[:10]]}
         for c in c_cycles
     ]
+    arch = analyze_architecture(index)
+    tech_stack = arch.pop("tech_stack", [])
     return {
         "stats": stats,
         "entry_points": entry_points,
@@ -234,6 +236,200 @@ def summary(index) -> dict:
         "parse_errors": index.meta.get("parse_errors", []),
         "embed_model": index.meta.get("embed_model"),
         "embed_error": index.meta.get("embed_error"),
+        "tech_stack": tech_stack,
+        "architecture": arch,
+    }
+
+
+# ---------------------------------------------------------------------------
+# 架构分析：技术栈识别与项目结构
+# ---------------------------------------------------------------------------
+
+TECH_LIBRARY = {
+    # Web 框架
+    "fastapi": ("Web 框架", "高性能异步 Web API 框架"),
+    "flask": ("Web 框架", "轻量级 Web 框架"),
+    "django": ("Web 框架", "全栈 Web 框架"),
+    "tornado": ("Web 框架", "异步 Web 框架"),
+    "aiohttp": ("Web 框架", "异步 HTTP 客户端 / 服务端"),
+    "starlette": ("Web 框架", "轻量 ASGI 框架"),
+    # 服务器
+    "uvicorn": ("ASGI / WSGI 服务器", "ASGI 服务器"),
+    "gunicorn": ("ASGI / WSGI 服务器", "WSGI 服务器"),
+    "hypercorn": ("ASGI / WSGI 服务器", "ASGI 服务器"),
+    # HTTP
+    "requests": ("HTTP 客户端", "常用的同步 HTTP 请求库"),
+    "httpx": ("HTTP 客户端", "支持同步 / 异步的 HTTP 客户端"),
+    "urllib3": ("HTTP 底层库", "连接池与 HTTP 传输"),
+    "certifi": ("HTTP 底层库", "CA 证书包"),
+    "idna": ("HTTP 底层库", "国际化域名编码"),
+    "charset_normalizer": ("HTTP 底层库", "字符集检测"),
+    "chardet": ("HTTP 底层库", "字符集检测"),
+    "httpcore": ("HTTP 底层库", "httpx 的底层传输实现"),
+    # 校验 / 配置
+    "pydantic": ("数据校验", "基于类型注解的数据校验"),
+    "pydantic_settings": ("数据校验", "配置管理"),
+    "marshmallow": ("数据校验", "对象序列化与校验"),
+    "typing_extensions": ("类型 / 基础工具", "类型注解兼容工具"),
+    "cryptography": ("安全 / 加密", "加密与证书工具"),
+    "openssl": ("安全 / 加密", "OpenSSL 绑定（可选）"),
+    "dotenv": ("配置 / 工具", "读取 .env 环境变量"),
+    "yaml": ("配置 / 工具", "YAML 解析"),
+    "tomli": ("配置 / 工具", "TOML 解析"),
+    "click": ("CLI 框架", "命令行应用框架"),
+    "typer": ("CLI 框架", "基于类型注解的 CLI 框架"),
+    "rich": ("CLI 框架", "终端富文本输出"),
+    "tqdm": ("配置 / 工具", "进度条"),
+    # 数据库
+    "sqlalchemy": ("数据库 / ORM", "Python SQL 工具包与 ORM"),
+    "sqlmodel": ("数据库 / ORM", "结合 Pydantic 的 ORM"),
+    "sqlite3": ("数据库 / ORM", "内置 SQLite 驱动"),
+    "pymysql": ("数据库 / ORM", "MySQL 驱动"),
+    "psycopg2": ("数据库 / ORM", "PostgreSQL 驱动"),
+    "pymongo": ("数据库 / ORM", "MongoDB 驱动"),
+    "redis": ("数据库 / ORM", "Redis 客户端"),
+    "alembic": ("数据库 / ORM", "数据库迁移工具"),
+    "peewee": ("数据库 / ORM", "轻量 ORM"),
+    # 数据 / ML
+    "numpy": ("数据处理", "数值计算"),
+    "pandas": ("数据处理", "表格数据分析"),
+    "scipy": ("数据处理", "科学计算"),
+    "polars": ("数据处理", "高性能 DataFrame"),
+    "torch": ("深度学习", "PyTorch"),
+    "tensorflow": ("深度学习", "TensorFlow"),
+    "keras": ("深度学习", "高层神经网络 API"),
+    "transformers": ("大模型 / NLP", "Hugging Face 模型库"),
+    "sentence_transformers": ("大模型 / NLP", "句向量 / 嵌入模型"),
+    "openai": ("大模型 / NLP", "OpenAI API 客户端"),
+    "anthropic": ("大模型 / NLP", "Claude API 客户端"),
+    "tiktoken": ("大模型 / NLP", "Token 计数"),
+    "langchain": ("大模型 / NLP", "LLM 应用编排框架"),
+    "llama_index": ("大模型 / NLP", "RAG 框架"),
+    "chromadb": ("向量检索 / RAG", "向量数据库"),
+    "faiss": ("向量检索 / RAG", "高效向量相似度检索"),
+    "rank_bm25": ("向量检索 / RAG", "BM25 关键词检索"),
+    "sklearn": ("数据处理", "机器学习工具包"),
+    "scikit_learn": ("数据处理", "机器学习工具包"),
+    # 任务 / 异步
+    "celery": ("任务队列", "分布式任务队列"),
+    "rq": ("任务队列", "Redis 任务队列"),
+    "dramatiq": ("任务队列", "任务队列"),
+    # 测试
+    "pytest": ("测试框架", "Python 测试框架"),
+    "hypothesis": ("测试框架", "基于属性的测试"),
+    "mock": ("测试框架", "Mock 工具"),
+    "responses": ("测试框架", "HTTP 请求 Mock"),
+    "faker": ("测试框架", "测试数据生成"),
+    # 前端 / 文档
+    "streamlit": ("Web UI / 可视化", "快速构建数据应用"),
+    "gradio": ("Web UI / 可视化", "机器学习 Demo UI"),
+    "matplotlib": ("Web UI / 可视化", "绘图库"),
+    "plotly": ("Web UI / 可视化", "交互式图表"),
+    "jinja2": ("Web UI / 可视化", "模板引擎"),
+    "sphinx": ("文档工具", "文档生成"),
+    "mkdocs": ("文档工具", "Markdown 文档站点"),
+}
+
+_TECH_CATEGORY_ORDER = [
+    "Web 框架", "ASGI / WSGI 服务器", "HTTP 客户端", "HTTP 底层库", "数据校验",
+    "类型 / 基础工具", "安全 / 加密", "配置 / 工具", "CLI 框架", "数据库 / ORM",
+    "数据处理", "深度学习", "大模型 / NLP", "向量检索 / RAG", "任务队列",
+    "测试框架", "Web UI / 可视化", "文档工具", "其他依赖",
+]
+
+# Python 2 兼容分支、类型检查占位模块等噪声 import，不算项目技术栈
+_IGNORED_IMPORTS = {
+    "_typeshed", "basehttpserver", "cstringio", "cookie", "cookielib", "httplib",
+    "queue", "stringio", "urllib2", "urlparse", "configparser", "simplehttpserver",
+    "socketserver", "thread", "tkinter", "__builtin__", "pkg_resources",
+}
+
+
+def analyze_architecture(index) -> dict:
+    """根据 import 与目录结构识别技术栈、项目布局和顶层目录。"""
+    import sys
+
+    stdlib = set(getattr(sys, "stdlib_module_names", ()) or ())
+    local_roots = {mid.split(".")[0] for mid in index.module_node_by_id}
+    counts: dict[str, int] = defaultdict(int)
+    modules_by_root: dict[str, set[str]] = defaultdict(set)
+    for mod, imports in (index.module_imports or {}).items():
+        for imp in imports:
+            if imp.get("module"):
+                continue  # 已解析为本地模块
+            target = (imp.get("target") or "").strip()
+            if not target or target.startswith("."):
+                continue
+            root = target.split(".")[0]
+            if not root or root in stdlib or root in local_roots:
+                continue
+            if root.lower() in _IGNORED_IMPORTS:
+                continue
+            counts[root] += 1
+            modules_by_root[root].add(mod)
+
+    items = []
+    for root, cnt in counts.items():
+        cat, desc = TECH_LIBRARY.get(root.lower(), ("其他依赖", ""))
+        items.append({
+            "name": root, "category": cat, "description": desc,
+            "imports": cnt, "modules": len(modules_by_root[root]),
+        })
+
+    def _sort_key(it: dict):
+        cat = it["category"]
+        idx = _TECH_CATEGORY_ORDER.index(cat) if cat in _TECH_CATEGORY_ORDER else 99
+        return (idx, -it["modules"], it["name"].lower())
+
+    items.sort(key=_sort_key)
+    shown = items[:16]
+    if len(items) > 16:
+        rest = items[16:]
+        shown.append({
+            "name": f"其他 {len(rest)} 个依赖", "category": "其他依赖", "description": "",
+            "imports": sum(x["imports"] for x in rest), "modules": sum(x["modules"] for x in rest),
+        })
+
+    nodes = index.module_node_by_id
+    test_mods = [m for m in nodes if _is_test_path(nodes[m]["file"])]
+    doc_mods = [m for m in nodes
+                if "/docs/" in nodes[m]["file"].lower() or nodes[m]["file"].lower().startswith("docs/")]
+    src_mods = [m for m in nodes
+                if m not in test_mods and m not in doc_mods
+                and nodes[m]["file"].lower().rsplit("/", 1)[-1] != "setup.py"]
+    src_layout = any(nodes[m]["file"].startswith("src/") for m in nodes)
+
+    def _top_group(path: str) -> str:
+        parts = [p for p in path.replace("\\", "/").split("/") if p]
+        if not parts:
+            return "根目录"
+        if parts[0] == "src" and len(parts) > 1:
+            return parts[1]
+        return parts[0] if len(parts) > 1 else "根目录"
+
+    groups: dict[str, dict] = defaultdict(lambda: {"modules": 0, "symbols": 0})
+    for m, node in nodes.items():
+        groups[_top_group(node["file"])]["modules"] += 1
+    for s in index.symbols:
+        if s["kind"] == "module":
+            continue
+        groups[_top_group(s["file"])]["symbols"] += 1
+    group_list = [
+        {"name": name, "modules": val["modules"], "symbols": val["symbols"]}
+        for name, val in groups.items()
+    ]
+    group_list.sort(key=lambda x: (-x["modules"], x["name"]))
+
+    return {
+        "language": "Python",
+        "layout": "src 布局" if src_layout else "平铺布局",
+        "source_modules": len(src_mods),
+        "test_modules": len(test_mods),
+        "doc_modules": len(doc_mods),
+        "docs_files": index.stats.get("files_doc", 0),
+        "has_tests": bool(test_mods),
+        "groups": group_list[:8],
+        "tech_stack": shown,
     }
 
 
@@ -465,6 +661,60 @@ def _entry_rank(index, sid: str) -> tuple:
     else:
         r = 1
     return (r, s.get("module", ""), name)
+
+
+def call_chain_from_entries(index, target_sid: str, max_nodes: int = 8) -> list[dict]:
+    """从程序入口到目标符号的最短调用链（用于问答的代码溯源展示）。"""
+    if target_sid not in index.symbol_by_id:
+        return []
+    target = index.symbol_by_id[target_sid]
+    if target["kind"] == "module":
+        return []
+    entries = [e["symbol_id"] for e in index.entry_points if e["symbol_id"] in index.symbol_by_id]
+    entries.sort(key=lambda sid: _entry_rank(index, sid))
+    if not entries:
+        return []
+    parent: dict[str, str | None] = {}
+    seen: set[str] = set()
+    dq: deque[str] = deque()
+    for e in entries:
+        if e not in seen:
+            seen.add(e)
+            parent[e] = None
+            dq.append(e)
+    found = target_sid in seen
+    while dq and not found:
+        cur = dq.popleft()
+        for nxt in sorted(index.callees_set(cur)):
+            if nxt not in seen and nxt in index.symbol_by_id:
+                seen.add(nxt)
+                parent[nxt] = cur
+                if nxt == target_sid:
+                    found = True
+                    break
+                dq.append(nxt)
+    if not found:
+        return []
+    path: list[str] = []
+    cur: str | None = target_sid
+    while cur is not None:
+        path.append(cur)
+        cur = parent.get(cur)
+    path.reverse()
+    if len(path) < 2:
+        return []
+    if len(path) > max_nodes:
+        path = path[:1] + path[-(max_nodes - 1):]
+    out = []
+    for i, sid in enumerate(path):
+        s = index.symbol_by_id[sid]
+        role = "entry" if i == 0 else ("target" if i == len(path) - 1 else "path")
+        out.append({
+            "symbol_id": sid, "title": index.title_of(sid), "kind": s["kind"],
+            "path": s["file"], "start_line": s["start_line"], "end_line": s["end_line"],
+            "role": role,
+        })
+    return out
 
 
 def learning_path(index, goal: str, target_symbol_id: str | None = None,

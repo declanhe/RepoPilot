@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "repopilot"
+name = "codeatlas"
 version = "1.0.0"
-description = "RepoPilot — 开源项目智能导览：AST 调用图 + 混合检索 + LLM"
+description = "CodeAtlas — AI-powered Codebase Intelligence：仓库解析、智能问答、代码溯源与架构分析"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "RepoPilot contributors" }]
+authors = [{ name = "CodeAtlas contributors" }]
 keywords = ["rag", "code-understanding", "call-graph", "static-analysis", "llm"]
 dependencies = [
     "fastapi>=0.115",
@@ -25,10 +25,10 @@ dependencies = [
 dev = ["pytest>=8.0"]
 
 [project.scripts]
-repopilot = "repopilot.cli:main"
+codeatlas = "codeatlas.cli:main"
 
 [tool.setuptools.packages.find]
-include = ["repopilot*"]
+include = ["codeatlas*"]
 
 [tool.setuptools.package-data]
-repopilot = ["static/*", "static/**/*"]
+codeatlas = ["static/*", "static/**/*"]

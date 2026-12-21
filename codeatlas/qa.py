@@ -148,14 +148,129 @@ def _extractive_answer(citations: list[dict]) -> str:
     return "\n".join(lines)
 
 
-_SYSTEM_ANSWER = """你是 RepoPilot 的代码理解助手。你只能依据提供的「代码/文档片段」回答用户关于这个项目的问题，不能编造上下文中不存在的实现细节。
+_SYSTEM_ANSWER = """你是 CodeAtlas 的代码理解助手，目标是给出「可追溯」的回答。你只能依据提供的「代码/文档片段」回答用户关于这个项目的问题，不能编造上下文中不存在的实现细节。
 
 规则：
 1. 用与用户提问相同的语言回答。
-2. 在引用片段时，于句末标注编号，例如 [1]、[2]；编号必须来自给定上下文，且一个回答最多引用 6 个编号。
-3. 回答优先说明「在哪个文件/符号中实现」「核心流程或关键调用」「行为/边界条件」，不要粘贴大段代码，只引用关键行。
-4. 如果上下文不足以回答，请明确说明缺少什么信息，并指出最接近的线索；不要猜测。
-5. 输出简洁的 Markdown（可用小标题、列表、行内代码），不要重复上面的编号列表。"""
+2. 先给结论：说明功能在哪个文件/符号中实现；如果是流程类问题，按「入口 → 核心函数 → 关键调用」组织。
+3. 引用片段时在句末标注编号，例如 [1]、[2]；编号必须来自给定上下文，界面会把编号映射到真实文件路径与行号。不要编造文件名、函数名或行号。
+4. 回答优先说明「核心流程或关键调用」「行为/边界条件」，不要粘贴大段代码，只引用关键行。
+5. 如果上下文不足以回答，请明确说明缺少什么信息，并指出最接近的线索；不要猜测。
+6. 输出简洁的 Markdown（可用小标题、列表、行内代码），不要重复上下文里的编号列表。"""
+
+
+_REASON_TEXT = {
+    "符号名精确命中": "函数 / 类名与问题中的关键词直接匹配",
+    "符号名相关": "符号名中的单词与问题关键词相关",
+    "语义向量": "代码语义与问题的向量表示相似",
+    "BM25 关键词": "包含问题中的关键词（关键词检索命中）",
+    "RRF 融合": "关键词与向量两路检索都排在前列",
+    "调用图邻近": "与排名靠前的代码存在调用关系",
+    "同模块上下文": "与排名靠前的代码位于同一模块",
+    "文档意图": "命中了说明文档中的相关章节",
+    "模块/架构意图": "命中了模块概览",
+    "测试意图": "命中测试文件",
+}
+
+
+def _brief_symbol(index, sid: str) -> dict | None:
+    s = index.symbol_by_id.get(sid)
+    if not s or s["kind"] == "module":
+        return None
+    return {
+        "symbol_id": sid, "title": index.title_of(sid), "kind": s["kind"],
+        "path": s["file"], "start_line": s["start_line"], "end_line": s["end_line"],
+        "signature": s.get("signature", ""),
+    }
+
+
+def build_provenance(index, citations: list[dict], question: str) -> dict | None:
+    """根据检索证据构造「代码溯源」结构：位置、核心函数、调用链、相关函数与关联理由。
+
+    这部分完全由代码解析与检索分数确定性生成，不依赖 LLM，方便用户核对。
+    """
+    if not citations:
+        return None
+
+    def is_code(c: dict) -> bool:
+        sid = c.get("symbol_id")
+        return bool(sid and sid in index.symbol_by_id
+                    and index.symbol_by_id[sid]["kind"] in ("function", "method", "class"))
+
+    prim = next((c for c in citations if is_code(c)), None)
+    if prim is None:
+        prim = citations[0]
+        why = []
+        for r in prim.get("reasons", []):
+            text = _REASON_TEXT.get(r)
+            if text and text not in why:
+                why.append(text)
+        return {
+            "primary": {**prim, "signature": "", "docstring": "", "source": ""},
+            "chain": [], "callers": [], "callees": [], "why": why,
+        }
+
+    sid = prim["symbol_id"]
+    sym = index.symbol_by_id.get(sid, {})
+
+    why: list[str] = []
+    for r in prim.get("reasons", []):
+        text = _REASON_TEXT.get(r)
+        if text and text not in why:
+            why.append(text)
+    scores = prim.get("scores") or {}
+    if scores.get("dense"):
+        why.append(f"向量相似度 {scores['dense']:.2f}")
+
+    def is_test_file(sid2: str) -> bool:
+        f = index.symbol_by_id.get(sid2, {}).get("file", "").lower()
+        name = f.rsplit("/", 1)[-1]
+        return f.startswith(("tests/", "test/")) or "/tests/" in f or "/test/" in f or name.startswith("test_")
+
+    def related(sids, limit: int) -> list[dict]:
+        # 只展示与业务代码相关的调用方/被调用方，测试辅助调用不放在溯源卡片里
+        pool = [x for x in sids if not is_test_file(x)]
+        ordered = sorted(pool, key=lambda x: index.title_of(x))
+        out: list[dict] = []
+        for x in ordered:
+            b = _brief_symbol(index, x)
+            if b:
+                out.append(b)
+            if len(out) >= limit:
+                break
+        return out
+
+    callers = related(index.callers_set(sid), 5)
+    callees = related(index.callees_set(sid), 6)
+    if callers:
+        why.append(f"项目中有 {len(index.callers_set(sid))} 处代码调用它")
+    if callees:
+        why.append(f"它内部调用了 {len(index.callees_set(sid))} 个函数")
+
+    try:
+        from .analysis import call_chain_from_entries
+        chain = call_chain_from_entries(index, sid)
+    except Exception:
+        chain = []
+
+    source = (sym.get("source") or "").strip()
+    if len(source) > 1600:
+        source = source[:1600]
+
+    return {
+        "primary": {
+            **prim,
+            "symbol_id": sid,
+            "kind": sym.get("kind", prim.get("kind")),
+            "signature": sym.get("signature", ""),
+            "docstring": (sym.get("docstring") or "").strip()[:260],
+            "source": source,
+        },
+        "chain": chain,
+        "callers": callers,
+        "callees": callees,
+        "why": why[:6],
+    }
 
 
 def answer(index, question: str, history: list[dict] | None = None,
@@ -208,5 +323,6 @@ def answer(index, question: str, history: list[dict] | None = None,
         "query": exp,
         "citations": citations,
         "used_citations": used,
+        "provenance": build_provenance(index, citations, question),
         "latency_ms": int((time.time() - t0) * 1000),
     }

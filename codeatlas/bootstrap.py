@@ -1,8 +1,8 @@
 """首次使用辅助：下载嵌入模型、准备示例项目（requests）。
 
 命令行入口：
-    python -m repopilot fetch-model   # 下载本地嵌入模型（ModelScope，约 470MB）
-    python -m repopilot demo          # 克隆并索引示例仓库 requests
+    python -m codeatlas fetch-model   # 下载本地嵌入模型（ModelScope，约 470MB）
+    python -m codeatlas demo          # 克隆并索引示例仓库 requests
 """
 from __future__ import annotations
 
@@ -42,7 +42,7 @@ MODELSCOPE_BASE = (
 
 def _default_progress(message: str) -> None:
     try:
-        print(f"[RepoPilot] {message}", flush=True)
+        print(f"[CodeAtlas] {message}", flush=True)
     except Exception:
         pass
 
@@ -53,7 +53,7 @@ def _download_file(url: str, dst: Path, progress=None, label: str = "", retries:
     last_err: Exception | None = None
     for attempt in range(1, retries + 1):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "RepoPilot/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "CodeAtlas/1.0"})
             with urllib.request.urlopen(req, timeout=60) as resp, open(tmp, "wb") as f:
                 total = 0
                 while True:
@@ -92,7 +92,7 @@ def download_model(force: bool = False, progress=None, target_dir: str | Path | 
         url = MODELSCOPE_BASE + urllib.parse.quote(rel)
         _download_file(url, dst, progress=progress, label=rel)
     if not config.local_model_ready(target):
-        raise RuntimeError("模型文件不完整，请检查网络后重新执行 `python -m repopilot fetch-model`")
+        raise RuntimeError("模型文件不完整，请检查网络后重新执行 `python -m codeatlas fetch-model`")
     progress("嵌入模型下载完成，可离线使用。")
     return target
 

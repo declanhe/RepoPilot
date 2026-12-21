@@ -5,7 +5,7 @@ set "NO_PAUSE="
 if "%~1"=="--no-pause" set "NO_PAUSE=1"
 
 echo ============================================
-echo  RepoPilot 首次安装
+echo  CodeAtlas 首次安装
 echo ============================================
 
 if not exist ".venv\Scripts\python.exe" (
@@ -40,12 +40,12 @@ if not exist ".venv\Scripts\python.exe" (
 )
 
 echo [3/3] 准备嵌入模型（约 470MB，仅首次需要，从 ModelScope 镜像下载）...
-.venv\Scripts\python.exe -m repopilot fetch-model
+.venv\Scripts\python.exe -m codeatlas fetch-model
 if errorlevel 1 (
-  echo [警告] 嵌入模型下载失败。可稍后重试: .venv\Scripts\python.exe -m repopilot fetch-model
+  echo [警告] 嵌入模型下载失败。可稍后重试: .venv\Scripts\python.exe -m codeatlas fetch-model
   echo        没有模型时仍可使用关键词检索（需要时在网页勾选「不计算向量」）。
 )
 
 echo.
-echo [RepoPilot] 安装完成。双击 start.bat 启动，首次可在网页中一键加载示例项目或导入自己的仓库。
+echo [CodeAtlas] 安装完成。双击 start.bat 启动，首次可在网页中一键加载示例项目或导入自己的仓库。
 if not defined NO_PAUSE pause

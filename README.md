@@ -1,24 +1,29 @@
-# RepoPilot
+# CodeAtlas
 
-[![CI](https://github.com/declanhe/RepoPilot/actions/workflows/ci.yml/badge.svg)](https://github.com/declanhe/RepoPilot/actions/workflows/ci.yml)
+[![CI](https://github.com/declanhe/CodeAtlas/actions/workflows/ci.yml/badge.svg)](https://github.com/declanhe/CodeAtlas/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)](pyproject.toml)
 
-> **开源项目智能导览**：把陌生的 Python 仓库变成可提问、可阅读、可评估影响的本地知识库。
+> **CodeAtlas — AI-powered Codebase Intelligence**：输入一个 GitHub 仓库，系统自动理解整体结构，回答代码问题、定位实现位置、追踪代码出处、分析模块关系，帮助开发者读懂和修改陌生项目。
 
-RepoPilot 导入仓库后，用 AST 建立符号级索引、调用图与模块依赖图，再结合 **混合检索（BM25 + 向量 + GraphRerank）** 与 LLM，回答三类问题：
+CodeAtlas 面向刚入行的开发者和需要接手陌生代码库的人。导入一个 Python 仓库后，它会自动完成四项核心能力：
 
-- 某个功能**在哪里实现**，调用流程是什么？—— 智能问答
-- 想读懂某个功能，**应该按什么顺序看代码**？—— 学习路径
-- 改一个函数 / 类 / 模块，**会波及哪些调用方、模块、测试和入口**？—— 影响分析
+| 核心能力 | 你能做什么 |
+| --- | --- |
+| **仓库解析** | 导入 GitHub 项目或本地目录，自动识别文件、解析 AST，为函数 / 类 / 方法建立符号级索引 |
+| **智能问答** | 用自然语言询问项目结构、函数作用、业务流程，支持多轮追问 |
+| **代码溯源** | 每个回答下方自动给出：实现位置（文件 + 行号）、核心函数、调用链、内部调用 / 被谁调用、为什么相关，以及带行号的代码片段 |
+| **架构分析** | 自动识别技术栈（Web 框架、数据库、测试框架等）与目录结构，用交互图展示模块依赖和调用关系 |
+
+此外还提供两个辅助工具：**学习路径**（沿调用图给出从入口到目标实现的阅读顺序）和 **影响分析**（改代码前评估会波及哪些调用方、模块、测试和入口）。
 
 全部在本机运行：代码和问题不会上传，索引保存在本地。
 
 | 项目概览（含新手快捷任务） | 30 秒上手指南（首次打开自动弹出） |
 | --- | --- |
 | ![项目概览](docs/screenshots/overview.png) | ![新手指南](docs/screenshots/help.png) |
-| **智能问答（带引用与证据面板）** | **代码图谱（模块依赖 / 调用关系）** |
-| ![智能问答](docs/screenshots/ask.png) | ![代码图谱](docs/screenshots/graph.png) |
+| **智能问答（带代码溯源）** | **架构分析（技术栈 + 模块依赖图）** |
+| ![智能问答](docs/screenshots/ask.png) | ![架构分析](docs/screenshots/graph.png) |
 | **学习路径（调用图 + LLM 解读）** | **影响分析（风险评级与检查清单）** |
 | ![学习路径](docs/screenshots/path.png) | ![影响分析](docs/screenshots/impact.png) |
 
@@ -28,9 +33,9 @@ RepoPilot 导入仓库后，用 AST 建立符号级索引、调用图与模块�
 
 **它到底能干什么？** 把这三件事记住就够了：
 
-1. **找功能**：问「Session 的重试逻辑在哪里处理？」→ 它告诉你具体文件和函数，还能点开看源码。
+1. **找功能**：问「Session 是如何把 Request 组装成 PreparedRequest 的？」→ 回答会给出文件、函数、调用链和「为什么相关」，点任意位置就能看源码。
 2. **读流程**：输入「requests.get 是如何发出请求的？」→ 它给你排一条从入口到目标函数的阅读顺序。
-3. **查影响**：改代码前搜一下要改的函数 → 它列出哪些调用方、模块、测试会受影响。
+3. **看架构 / 查影响**：在「架构分析」里看项目用了什么技术栈、模块怎么依赖；改代码前做「影响分析」，看看会波及哪些调用方和测试。
 
 **三步跑起来：**
 
@@ -47,14 +52,16 @@ RepoPilot 导入仓库后，用 AST 建立符号级索引、调用图与模块�
 | 符号 | 代码里的函数、类、方法或模块（不再是一整段文本） |
 | 入口点 | 程序开始执行的地方，例如 `get()`、CLI 命令、`if __name__ == "__main__"` |
 | 调用边 / 调用图 | 「A 调用了 B」这样一条关系，连起来就是调用图；箭头表示调用方向 |
+| 代码溯源 | 回答下方的那块信息：它位于哪个文件第几行、是哪个函数、调用链是什么、为什么认为它和问题有关 |
 | 证据 / 引用 `[1]` | 回答依据的源码片段；点 `[1]` 或右侧卡片可以直接跳到那一行 |
 | 检索摘要 | 没有配置 LLM 时的回答：只列出找到的代码位置，不做自然语言总结 |
-| 学习路径 | 从入口一路读到目标函数的推荐顺序，附带每一步的自检问题 |
+| 技术栈 | 项目用到的第三方库与框架，例如 `requests`、`pytest`、`fastapi` |
 | 影响分析 | 改动某个函数/类/模块后，可能被波及的调用方、模块、测试和入口 |
 
 **常见问题（FAQ）：**
 
-- **一定要配置大模型 Key 吗？** 不用。不配置也能检索、看图谱、做影响分析，问答会返回「检索摘要」；配置任意 OpenAI 兼容 Key 后解锁自然语言回答与学习路径解读（见「配置 LLM」）。
+- **一定要配置大模型 Key 吗？** 不用。不配置也能检索、看架构分析、看代码溯源、做影响分析，问答会返回「检索摘要」；配置任意 OpenAI 兼容 Key 后解锁自然语言回答与学习路径解读（见「配置 LLM」）。
+- **代码溯源会让模型编造吗？** 不会。溯源卡片里的文件路径、行号、核心函数、调用链和代码片段全部来自代码解析与调用图，由程序生成，不经过 LLM。
 - **第一次为什么有点慢？** 首次需要下载约 470MB 的嵌入模型并计算向量；之后启动只需几秒，第一次提问还要加载模型约 15–20 秒。
 - **支持什么语言的项目？** 目前主要解析 Python 仓库；Markdown / RST 文档作为问答和学习路径的背景材料。
 - **怎么用自己的仓库？** 左侧「导入新项目」，填本地文件夹路径或 Git 地址；改完代码对同一目录重新导入即可更新索引。
@@ -68,10 +75,10 @@ RepoPilot 导入仓库后，用 AST 建立符号级索引、调用图与模块�
 
 - **小白友好**：首次使用引导页、30 秒上手指南（自动弹出一次）、概览页三个「一键体验」快捷任务、每个页面都有说明文字与示例问题；未配置 LLM 时有明确的「检索模式」提示。
 - **项目概览**：入口点、核心模块、高频被调用符号（自动排除测试辅助函数）、循环依赖、调用环与索引健康度。
-- **智能问答**：多轮提问 + LLM 查询扩展；回答带 `[n]` 引用，右侧检索证据显示得分拆解与命中理由，点击可定位并高亮源码；每个回答可一键「用这个问题生成学习路径」。
-- **代码图谱**：Canvas 力导向图，模块依赖图 / 调用关系图；滚轮缩放、拖拽平移与节点、点击节点看详情、双击聚焦，可从节点跳转影响分析 / 学习路径。
+- **智能问答 + 代码溯源**：多轮提问 + LLM 查询扩展；回答带 `[n]` 引用，回答下方渲染「代码溯源」卡片：主位置、核心函数签名与说明、调用链、内部调用/被谁调用、为什么相关、带行号的高亮代码片段；右侧检索证据显示得分拆解与命中理由。
+- **架构分析**：自动识别技术栈与目录结构（语言、布局、源码/测试/文档模块数、顶层目录），配合 Canvas 力导向图展示模块依赖与调用关系；支持缩放、平移、拖拽节点、点击查看详情、双击聚焦，并可跳转影响分析 / 学习路径。
 - **学习路径**：自动定位目标符号（避开入口、优先选调用链可达节点），用调用图最短路径 + 前置依赖生成阅读步骤，LLM 为每步补充「阅读要点」与「自检问题」。
-- **影响分析**：反向调用闭包 + 模块依赖反向闭包，输出风险评级与理由、直接 / 间接调用方、受影响模块与上游模块、测试文件、入口点与检查清单；内置常用符号示例，不知道选什么也能一键试。
+- **影响分析**：反向调用闭包 + 模块依赖反向闭包，输出风险评级与理由、直接 / 间接调用方、受影响模块与上游模块、测试文件、入口点与检查清单；内置常用符号示例。
 - **静态分析加强**：`@overload` 去重；调用解析覆盖同模块、import 绑定、`self/cls`、局部变量类型、返回类型推断与**多态派发**（如 `BaseAdapter.send → HTTPAdapter.send`）。
 - **可解释重排（GraphRerank）**：无需外部 Cross-Encoder，融合 RRF、BM25、向量、符号名匹配、调用图邻近与意图特征。
 - **开箱即用**：首次引导、一键加载示例项目、自动下载嵌入模型、未配置 LLM 也能以纯检索模式运行。
@@ -86,8 +93,8 @@ RepoPilot 导入仓库后，用 AST 建立符号级索引、调用图与模块�
 
 1. 获取项目：
    ```powershell
-   git clone https://github.com/declanhe/RepoPilot.git
-   cd RepoPilot
+   git clone https://github.com/declanhe/CodeAtlas.git
+   cd CodeAtlas
    ```
    （也可以直接在 GitHub 页面 Download ZIP 解压）
 2. 双击 **`setup.bat`**：创建 `.venv`、安装依赖、下载约 470MB 的多语言嵌入模型（来自 ModelScope 镜像，已存在会跳过）。
@@ -101,16 +108,16 @@ RepoPilot 导入仓库后，用 AST 建立符号级索引、调用图与模块�
 ### 方式二：命令行（Windows / macOS / Linux）
 
 ```bash
-git clone https://github.com/declanhe/RepoPilot.git
-cd RepoPilot
+git clone https://github.com/declanhe/CodeAtlas.git
+cd CodeAtlas
 
 python -m venv .venv
 # Windows:        .venv\Scripts\activate
 # macOS / Linux:  source .venv/bin/activate
 pip install -r requirements.txt
 
-python -m repopilot fetch-model     # 下载嵌入模型（约 470MB；已存在则跳过）
-python -m repopilot serve --port 8765
+python -m codeatlas fetch-model     # 下载嵌入模型（约 470MB；已存在则跳过）
+python -m codeatlas serve --port 8765
 ```
 
 macOS / Linux 也可以直接运行 `./start.sh`：缺少虚拟环境时会自动创建。
@@ -119,7 +126,7 @@ macOS / Linux 也可以直接运行 `./start.sh`：缺少虚拟环境时会自�
 
 ```bash
 pip install -e .
-repopilot serve --port 8765
+codeatlas serve --port 8765
 ```
 
 > 首次加载嵌入模型需要约 15–20 秒，服务启动后会在后台预热。  
@@ -129,7 +136,7 @@ repopilot serve --port 8765
 
 ## 配置 LLM（可选）
 
-不配置也能用：问答会返回检索证据摘要，检索、图谱、影响分析、学习路径模板均不受影响。想要完整的问答与 LLM 解读，复制配置并填入任意 OpenAI 兼容接口即可：
+不配置也能用：问答会返回检索证据摘要与代码溯源，检索、架构分析、影响分析、学习路径模板均不受影响。想要完整的问答与 LLM 解读，复制配置并填入任意 OpenAI 兼容接口即可：
 
 ```bash
 cp .env.example .env      # Windows: copy .env.example .env
@@ -139,15 +146,15 @@ cp .env.example .env      # Windows: copy .env.example .env
 
 | 环境变量 | 说明 | 默认 |
 | --- | --- | --- |
-| `REPOPILOT_LLM_BASE_URL` | OpenAI 兼容接口地址（`/v1`） | 未设置 |
-| `REPOPILOT_LLM_API_KEY` | API Key | 未设置 |
-| `REPOPILOT_LLM_MODEL` | 模型名 | 未设置 |
-| `REPOPILOT_LLM` | 设为 `off` 可彻底关闭 LLM | `on` |
-| `REPOPILOT_EMBED_MODEL` | 嵌入模型（sentence-transformers 名称或本地路径） | `models/multilingual-e5-small` |
-| `REPOPILOT_DATA_DIR` | 索引存储目录 | `data/projects` |
-| `REPOPILOT_MODEL_DIR` | 模型目录 | `models/multilingual-e5-small` |
+| `CODEATLAS_LLM_BASE_URL` | OpenAI 兼容接口地址（`/v1`） | 未设置 |
+| `CODEATLAS_LLM_API_KEY` | API Key | 未设置 |
+| `CODEATLAS_LLM_MODEL` | 模型名 | 未设置 |
+| `CODEATLAS_LLM` | 设为 `off` 可彻底关闭 LLM | `on` |
+| `CODEATLAS_EMBED_MODEL` | 嵌入模型（sentence-transformers 名称或本地路径） | `models/multilingual-e5-small` |
+| `CODEATLAS_DATA_DIR` | 索引存储目录 | `data/projects` |
+| `CODEATLAS_MODEL_DIR` | 模型目录 | `models/multilingual-e5-small` |
 
-兼容旧变量名 `LOCAL_LLM_*`、`OPENAI_*`、`DEEPSEEK_API_KEY`（便于复用已有环境）。
+兼容旧变量名 `REPOPILOT_*`、`LOCAL_LLM_*`、`OPENAI_*`、`DEEPSEEK_API_KEY`（便于复用已有环境）。
 
 ---
 
@@ -159,9 +166,9 @@ cp .env.example .env      # Windows: copy .env.example .env
 
 | 页面 | 用途 | 示例 |
 | --- | --- | --- |
-| 项目概览 | 看结构、入口点、核心模块、循环依赖 | 点击入口 / 核心模块可跳转源码或图谱 |
-| 智能问答 | 功能定位、调用流程、多轮追问 | “Session 的重试逻辑在哪里处理？” |
-| 代码图谱 | 模块依赖 / 调用关系探索 | 切换「调用关系」，聚焦 `Session.send`，点击节点看调用方 |
+| 项目概览 | 看结构、入口点、核心模块、循环依赖 | 点击入口 / 核心模块可跳转源码或架构分析 |
+| 智能问答 | 功能定位、调用流程、多轮追问；回答下方附「代码溯源」 | “Session 是如何把 Request 组装成 PreparedRequest 的？” |
+| 架构分析 | 技术栈识别、目录结构、模块依赖 / 调用关系图 | 切换「调用关系」，聚焦 `Session.send`，点击节点看调用方 |
 | 学习路径 | 生成从入口到目标实现的阅读路线 | “requests.get 是如何发出请求并拿到响应的？” |
 | 影响分析 | 修改前评估波及面 | 搜索 `Session.request` → 风险 82/100、影响 8 个入口点 |
 
@@ -171,23 +178,23 @@ cp .env.example .env      # Windows: copy .env.example .env
 
 ```bash
 # 索引与管理
-python -m repopilot ingest D:\path\to\repo --name myrepo   # --no-tests / --no-embed 可选
-python -m repopilot projects
-python -m repopilot demo                                   # 克隆并索引示例项目 requests
-python -m repopilot fetch-model                            # 下载嵌入模型（--force 重下）
+python -m codeatlas ingest D:\path\to\repo --name myrepo   # --no-tests / --no-embed 可选
+python -m codeatlas projects
+python -m codeatlas demo                                   # 克隆并索引示例项目 requests
+python -m codeatlas fetch-model                            # 下载嵌入模型（--force 重下）
 
 # 检索与问答
-python -m repopilot search requests "redirect"             # --mode bm25|dense|hybrid|hybrid_rerank
-python -m repopilot ask requests "Session 的重试逻辑在哪里处理？"   # --no-llm
+python -m codeatlas search requests "redirect"             # --mode bm25|dense|hybrid|hybrid_rerank
+python -m codeatlas ask requests "Session 的重试逻辑在哪里处理？"   # --no-llm
 
 # 分析
-python -m repopilot impact requests Session.send           # --json
-python -m repopilot path requests "requests.get 如何发出请求？" --target Session.request
-python -m repopilot graph requests --kind call --focus symbol:requests.sessions.Session.send
+python -m codeatlas impact requests Session.send           # --json
+python -m codeatlas path requests "requests.get 如何发出请求？" --target Session.request
+python -m codeatlas graph requests --kind call --focus symbol:requests.sessions.Session.send
 
 # 评测与服务
-python -m repopilot eval          # 输出 eval/report.md
-python -m repopilot serve --port 8765
+python -m codeatlas eval          # 输出 eval/report.md
+python -m codeatlas serve --port 8765
 ```
 
 ---
@@ -213,8 +220,30 @@ python -m repopilot serve --port 8765
  ├─ 混合召回：BM25（snake/camel 拆分、复数归一、中文二元组）+ Dense + RRF
  ├─ 默认剔除测试文件分块（查询含「测试/test」才纳入）
  ├─ GraphRerank：可解释的图感知重排
- └─ 下游：问答（带引用）/ 学习路径（调用图 BFS + LLM 解读）/ 影响分析（反向闭包 + 风险评分）
+ └─ 下游：
+      问答 → 回答文本 + 结构化「代码溯源」（位置 / 核心函数 / 调用链 / 相关函数 / 原因 / 代码片段）
+      架构分析 → 技术栈识别 + 目录结构 + 模块依赖图 / 调用关系图
+      学习路径 → 调用图 BFS + 前置依赖 + LLM 阅读要点
+      影响分析 → 反向调用闭包 + 模块依赖反向闭包 + 风险评分
 ```
+
+### 代码溯源（回答下方的「代码溯源」卡片）
+
+这部分**完全由代码解析与检索分数确定性生成，不经过 LLM**，因此不会出现模型编造行号的问题：
+
+- **实现位置**：排名第一的代码证据对应的文件路径与行号区间，点击可打开完整源码并高亮定位。
+- **核心函数**：类型徽标、函数/类名、签名、首行文档说明。
+- **调用链**：从程序入口沿调用边 BFS 到该函数的最短路径（如 `request → Session.request → Session.prepare_request`）。
+- **内部调用 / 被谁调用**：该符号直接调用与被调用的业务函数（过滤测试辅助函数），每个都可点击跳转。
+- **为什么相关**：来自检索过程的真实依据，如符号名匹配、BM25 关键词命中、向量相似度、调用图邻近、被多少处代码调用等。
+- **代码片段**：该符号前 14 行带行号的高亮源码（可点击打开完整代码）。
+
+### 架构分析
+
+- **技术栈识别**：从模块的 import 中统计第三方库（排除 Python 标准库、本地包与 Python 2 兼容分支噪声），映射为中文类别与说明（如 Web 框架、数据库 / ORM、大模型 / NLP、测试框架等）。
+- **项目结构**：识别主要语言、目录布局（如 `src` 布局 / 平铺布局）、源码 / 测试 / 文档模块数、顶层目录的模块与符号分布。
+- **交互图谱**：模块依赖图与调用关系图（Canvas 力导向布局），支持聚焦、缩放、平移、拖拽节点、点击查看详情与跳转影响分析 / 学习路径。
+- 说明：当前使用 Python 标准库 `ast` 解析（零额外原生依赖）；若后续需要支持多语言，可在 `codeatlas/ingest/parser.py` 旁接入 Tree-sitter 解析器而不影响上层检索与分析逻辑。
 
 ### GraphRerank 特征
 
@@ -234,7 +263,7 @@ python -m repopilot serve --port 8765
 
 - 索引中的模型名保存为相对标识 `models/multilingual-e5-small`，换机器可自动解析到本地模型目录。
 - `.env`、`data/`、`models/`、`sample_repo/` 已加入 `.gitignore`，不会把密钥、索引或第三方仓库推送到远端。
-- 源码检出运行时数据放在项目内；通过 `pip install` 使用时默认放在 `~/.repopilot/`。
+- 源码检出运行时数据放在项目内；通过 `pip install` 使用时默认放在 `~/.codeatlas/`。
 
 ---
 
@@ -252,7 +281,7 @@ python -m repopilot serve --port 8765
 
 - 中文查询直接检索英文代码效果很差（基础策略中文 Hit@1 为 0%）；LLM 查询扩展把中文问题转成英文 API / 标识符关键词后，完整流程 MRR 达 **0.8157**。
 - GraphRerank 在没有查询扩展时对 Hybrid 有正向增益（MRR 0.2402 → 0.2637）。
-- 查询扩展结果缓存于 `eval/expansions.json` 以保证可复现；删除该文件并配置可用 LLM 后重跑 `python -m repopilot eval` 可重新生成。17 题规模较小，结果用于消融对比而非绝对性能结论。
+- 查询扩展结果缓存于 `eval/expansions.json` 以保证可复现；删除该文件并配置可用 LLM 后重跑 `python -m codeatlas eval` 可重新生成。17 题规模较小，结果用于消融对比而非绝对性能结论。
 
 ---
 
@@ -260,10 +289,10 @@ python -m repopilot serve --port 8765
 
 ```bash
 python -m pytest tests/test_core.py -q
-# 25 passed
+# 27 passed
 ```
 
-覆盖：分词与复数归一、AST 符号与 `@overload` 去重、局部变量类型推断调用解析、入口识别、模块循环检测、文档分块、无向量时 BM25 退化、测试分块剔除、重排整词匹配、影响分析（直接/间接/类成员/模块）、学习路径（显式与自动目标）、图谱子图、首次引导页与接口校验、示例项目快速路径、模型名称可移植性、FastAPI 端到端冒烟。
+覆盖：分词与复数归一、AST 符号与 `@overload` 去重、局部变量类型推断调用解析、入口识别、模块循环检测、文档分块、无向量时 BM25 退化、测试分块剔除、重排整词匹配、影响分析（直接/间接/类成员/模块）、学习路径（显式与自动目标）、图谱子图、技术栈与项目结构识别、调用链与代码溯源结构、首次引导页与接口校验、示例项目快速路径、模型名称可移植性、FastAPI 端到端冒烟。
 
 想参与改进？请看 [CONTRIBUTING.md](CONTRIBUTING.md)；遇到问题或想法欢迎提 Issue（仓库已带模板）。
 
@@ -272,8 +301,8 @@ python -m pytest tests/test_core.py -q
 ## 目录结构
 
 ```
-RepoPilot/
-├─ repopilot/
+CodeAtlas/
+├─ codeatlas/
 │  ├─ config.py  llm.py  store.py  analysis.py  qa.py  server.py  cli.py  bootstrap.py
 │  ├─ ingest/      walker.py  docs.py  parser.py  pipeline.py
 │  ├─ retrieval/   tokenizer.py  bm25.py  embedder.py  hybrid.py  rerank.py
